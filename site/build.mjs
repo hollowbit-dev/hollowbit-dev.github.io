@@ -1194,6 +1194,8 @@ for (const L of LANGS) {
   });
 }
 out['404.html'] = notFound(LANGS[0]);
+// People type the name without the dash.
+out['pauseanything/index.html'] = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pause Anything</title><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}/pause-anything/"><meta http-equiv="refresh" content="0; url=${ORIGIN}/pause-anything/"><script>location.replace('${ORIGIN}/pause-anything/' + location.hash)</script></head><body><a href="${ORIGIN}/pause-anything/">Pause Anything</a></body></html>`;
 out['work/index.html'] = workIndex();
 out['services/index.html'] = services();
 out['press/index.html'] = press();
