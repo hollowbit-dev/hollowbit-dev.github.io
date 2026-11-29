@@ -185,6 +185,16 @@ const navItems = (L) => [
 ];
 const APPS_LABEL = { en: 'Apps', es: 'Apps', fr: 'Apps', de: 'Apps', ru: 'Приложения', zh: '应用' };
 const FILM_LABEL = { en: 'Watch the film', es: 'Ver el vídeo', fr: 'Voir le film', de: 'Film ansehen', ru: 'Смотреть видео', zh: '观看短片' };
+// Tillbar is paid and separate: linked from the menu and home page, never mixed into the free list.
+const TILLBAR_URL = 'https://hollowbit.dev/tillbar/';
+const TILLBAR = {
+  en: { group: 'Paid, separate', kind: 'Revenue in your menu bar, $9', h: 'Also from Hollowbit, paid', blurb: 'See your Stripe sales next to the clock on your Mac. $9 once. It’s separate from the free apps, and none of them need it.' },
+  es: { group: 'De pago, aparte', kind: 'Ingresos en la barra de menús, 9 $', h: 'También de Hollowbit, de pago', blurb: 'Tus ventas de Stripe junto al reloj de tu Mac. 9 $, un solo pago. Es independiente de las apps gratis y ninguna la necesita.' },
+  fr: { group: 'Payant, à part', kind: 'Revenus dans la barre des menus, 9 $', h: 'Aussi par Hollowbit, payant', blurb: 'Vos ventes Stripe à côté de l’horloge de votre Mac. 9 $, une seule fois. Indépendant des apps gratuites, qui n’en ont pas besoin.' },
+  de: { group: 'Kostenpflichtig, separat', kind: 'Umsatz in der Menüleiste, 9 $', h: 'Auch von Hollowbit, kostenpflichtig', blurb: 'Deine Stripe-Verkäufe neben der Uhr auf deinem Mac. Einmalig 9 $. Getrennt von den kostenlosen Apps, und keine davon braucht es.' },
+  ru: { group: 'Платно, отдельно', kind: 'Доход в строке меню, 9 $', h: 'Тоже от Hollowbit, платно', blurb: 'Продажи Stripe рядом с часами на Mac. 9 $ один раз. Отдельно от бесплатных приложений, и ни одному из них оно не нужно.' },
+  zh: { group: '付费，独立', kind: '菜单栏中的收入，9 美元', h: '同样来自 Hollowbit（付费）', blurb: '在 Mac 时钟旁查看 Stripe 销售额。一次付费 9 美元。与免费应用相互独立，免费应用都不需要它。' },
+};
 const APP_KEYS = ['clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper', 'moveshaper', 'melodyshaper', 'dropexe', 'pause-anything'];
 const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const topNav = (L, key) => {
@@ -193,7 +203,7 @@ const topNav = (L, key) => {
   const link = ([h, l, k]) => `<a href="${h}"${k === key ? ' aria-current="page"' : ''}>${k === key ? '<span class="nav-pill"></span>' : ''}<span class="nav-label">${esc(l)}</span></a>`;
   const item = ([h, l, k]) => `<a class="apps-item" href="${h}"${k === key ? ' aria-current="page"' : ''}><img src="/assets/img/${k}-icon.png" width="36" height="36" alt=""><span><b>${l}</b><small>${esc(cap1(L.products[k].kind))}</small></span></a>`;
   const byKey = Object.fromEntries(apps.map((a) => [a[2], a]));
-  const menu = GROUPS.map(([g, ks]) => `<div class="apps-group"><span class="apps-gh">${esc(coll(L)[g])}</span>${ks.map((k) => item(byKey[k])).join('')}</div>`).join('');
+  const menu = GROUPS.map(([g, ks]) => `<div class="apps-group"><span class="apps-gh">${esc(coll(L)[g])}</span>${ks.map((k) => item(byKey[k])).join('')}</div>`).join('') + `<div class="apps-group apps-paid"><span class="apps-gh">${TILLBAR[L.lang].group}</span><a class="apps-item" href="${TILLBAR_URL}"><img src="/assets/img/tillbar-icon.png" width="36" height="36" alt=""><span><b>Tillbar</b><small>${TILLBAR[L.lang].kind}</small></span></a></div>`;
   return `<div class="apps" data-apps><button class="apps-btn" type="button" aria-expanded="false" aria-haspopup="true"${onApp ? ' aria-current="page"' : ''}>${onApp ? '<span class="nav-pill"></span>' : ''}<span class="nav-label">${esc(APPS_LABEL[L.lang] || 'Apps')}</span><svg class="apps-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="apps-menu">${menu}</div></div>` + rest.map(link).join('');
 };
 
@@ -211,7 +221,7 @@ function page(L, { path, key = '', title, desc, body, cls = '', og, enOnly = fal
   const ogAlt = og ? [og.h, og.sub].filter(Boolean).join(' ') : title;
   const NAV = navItems(L);
   const nav = topNav(L, key);
-  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ...NAV].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
+  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ...NAV.slice(0, APP_KEYS.length), [TILLBAR_URL, 'Tillbar ($9)', 'tillbar'], ...NAV.slice(APP_KEYS.length)].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
   const url = (code) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${path}`;
   const alt = enOnly ? '' : path ? `${LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${url(l.lang)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en')}">` : '';
   const langMenu = `<details class="lang"><summary aria-label="${esc(t.nav.language)}">${ic('globe')}<span>${L.lang.toUpperCase()}</span></summary><div class="lang-menu">${LANGS.map((l) => `<a href="${l.lang === 'en' ? '' : `/${l.lang}`}${enOnly && l.lang !== 'en' ? '/' : path ?? '/'}" hreflang="${l.html}" lang="${l.html}" data-set-lang="${l.lang}"${l.lang === L.lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></details>`;
@@ -275,7 +285,7 @@ ${body}
         ${socials()}
       </div>
       <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/pause-anything/">Pause Anything</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
-      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
+      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
       <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Hollowbit Studio · Elvis Zygmanta</span><span>${esc(t.footer.note)}</span></div>
@@ -557,6 +567,14 @@ function collection(L) {
     </div>
   </div>
   <div class="coll-grid reveal" data-coll>${GROUPS.flatMap(([, ks]) => ks).map(row).join('')}</div>
+  <div class="paid-row reveal">
+    <h3>${TILLBAR[L.lang].h}</h3>
+    <a class="app-row" href="${TILLBAR_URL}" style="--c: #6fd58f">
+      <img src="/assets/img/tillbar-icon.png" width="56" height="56" alt="">
+      <span class="ar-txt"><span class="ar-name">Tillbar<em>$9</em></span><span class="ar-kind">${TILLBAR[L.lang].kind}</span><span class="ar-blurb">${TILLBAR[L.lang].blurb}</span></span>
+      ${ic('arrow', 'ar-go')}
+    </a>
+  </div>
 </section>`;
 }
 
