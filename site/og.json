@@ -74,7 +74,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "Play Windows games on your Mac. One shelf for Steam, Windows and Mac games, one-click Steam, and a button that makes stubborn games run.",
-  "kicker": "free CrossOver alternative",
+  "kicker": "free Windows games app for Mac",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
@@ -207,7 +207,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "Juega a juegos de Windows en tu Mac. Una estantería para juegos de Steam, Windows y Mac, Steam con un clic y un botón que hace funcionar los juegos rebeldes.",
-  "kicker": "alternativa gratis a CrossOver",
+  "kicker": "app gratis de juegos de Windows para Mac",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
@@ -340,7 +340,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "Jouez aux jeux Windows sur votre Mac. Une étagère pour vos jeux Steam, Windows et Mac, Steam en un clic, et un bouton qui fait marcher les jeux récalcitrants.",
-  "kicker": "alternative gratuite à CrossOver",
+  "kicker": "app gratuite de jeux Windows pour Mac",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
@@ -473,7 +473,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "Spiele Windows-Spiele auf deinem Mac. Ein Regal für Steam-, Windows- und Mac-Spiele, Steam mit einem Klick und ein Knopf, der störrische Spiele zum Laufen bringt.",
-  "kicker": "kostenlose CrossOver-Alternative",
+  "kicker": "kostenlose App für Windows-Spiele auf dem Mac",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
@@ -606,7 +606,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "Играйте в Windows-игры на Mac. Одна полка для игр из Steam, Windows и Mac, Steam в один клик и кнопка, которая заставляет капризные игры работать.",
-  "kicker": "бесплатная альтернатива CrossOver",
+  "kicker": "бесплатное приложение для игр Windows на Mac",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
@@ -739,7 +739,7 @@
   "name": "DropExe",
   "h": "DropExe",
   "sub": "在 Mac 上玩 Windows 游戏。Steam、Windows 和 Mac 游戏放在同一个货架上，一键安装 Steam，还有一个让顽固游戏跑起来的按钮。",
-  "kicker": "免费的 CrossOver 替代品",
+  "kicker": "免费的 Mac 版 Windows 游戏应用",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
  },
