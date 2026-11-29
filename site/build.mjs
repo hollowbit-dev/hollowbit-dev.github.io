@@ -515,21 +515,21 @@ const dxDemo = (L) => `<div class="demo demo-dx" id="demo-dx" role="tabpanel" ar
 </div>`;
 
 // Pause Anything demo: a small runner visitors can freeze. Same ice shader as the app (assets/pause-demo.js).
-const paDemo = (L) => { const c = L.products['pause-anything']; return `<div class="pd" data-pause-demo role="button" tabindex="0" aria-pressed="false" aria-label="${esc(c.pause)}" data-pause="${esc(c.pause)}" data-resume="${esc(c.resume)}"><canvas class="pd-game"></canvas><canvas class="pd-ice"></canvas><span class="pd-hint">${esc(c.pause)}</span></div><script src="/assets/pause-demo.js" defer></script>`; };
+const paDemo = (L, home) => { const c = L.products['pause-anything']; return `${home ? '<div class="demo demo-pa" id="demo-pa" role="tabpanel" aria-labelledby="tab-pa"><div class="win">' : ''}<div class="pd" data-pause-demo role="button" tabindex="0" aria-pressed="false" aria-label="${esc(c.pause)}" data-pause="${esc(c.pause)}" data-resume="${esc(c.resume)}"><canvas class="pd-game"></canvas><canvas class="pd-ice"></canvas><span class="pd-hint">${esc(c.pause)}</span></div>${home ? '</div></div>' : ''}<script src="/assets/pause-demo.js" defer></script>`; };
 
 function stage(L, only) {
   if (only === 'pa') return paDemo(L);
   // DropExe has no animated demo: its hero is the real app with a real library.
   if (only === 'dx') return `<figure class="dx-shot"><img src="/assets/img/dropexe-library.webp" width="2560" height="1600" alt="DropExe's library: Windows, Steam and Mac games on one shelf."></figure>`;
-  const tab = (id, p) => `<button class="tab" role="tab" aria-selected="${id === 'dx'}" title="${p.name}" aria-controls="demo-${id}" id="tab-${id}" style="--c: var(--${id})"><img src="/assets/img/${p.slug}-icon.png" alt="" width="20" height="20"><span class="tab-name">${p.name}</span><span class="tab-bar"><i></i></span></button>`;
-  const tabs = only ? '' : `<div class="stage-tabs" role="tablist" aria-label="${esc(L.home.demos)}">${tab('dx', DX)}${tab('cl', CL)}${tab('fs', FS)}${tab('cs', CS)}${tab('ds', DS)}${tab('ws', WS)}${tab('ss', SS)}${tab('ls', LS)}${tab('mv', MV)}${tab('ms', MS)}</div>`;
-  const demos = only === 'fs' ? fsDemo(L) : only === 'cs' ? csDemo(L) : only === 'ss' ? ssDemo(L) : only === 'ls' ? lsDemo(L) : only === 'mv' ? mvDemo(L) : only === 'ms' ? msDemo(L) : dxDemo(L) + clDemo(L) + fsDemo(L) + csDemo(L) + dsDemo(L) + wsDemo(L) + ssDemo(L) + lsDemo(L) + mvDemo(L) + msDemo(L);
+  const tab = (id, p) => `<button class="tab" role="tab" aria-selected="${id === 'pa'}" title="${p.name}" aria-controls="demo-${id}" id="tab-${id}" style="--c: var(--${id})"><img src="/assets/img/${p.slug}-icon.png" alt="" width="20" height="20"><span class="tab-name">${p.name}</span><span class="tab-bar"><i></i></span></button>`;
+  const tabs = only ? '' : `<div class="stage-tabs" role="tablist" aria-label="${esc(L.home.demos)}">${tab('pa', PA)}${tab('dx', DX)}${tab('cl', CL)}${tab('fs', FS)}${tab('cs', CS)}${tab('ds', DS)}${tab('ws', WS)}${tab('ss', SS)}${tab('ls', LS)}${tab('mv', MV)}${tab('ms', MS)}</div>`;
+  const demos = only === 'fs' ? fsDemo(L) : only === 'cs' ? csDemo(L) : only === 'ss' ? ssDemo(L) : only === 'ls' ? lsDemo(L) : only === 'mv' ? mvDemo(L) : only === 'ms' ? msDemo(L) : paDemo(L, true) + dxDemo(L) + clDemo(L) + fsDemo(L) + csDemo(L) + dsDemo(L) + wsDemo(L) + ssDemo(L) + lsDemo(L) + mvDemo(L) + msDemo(L);
   return `<div class="stage${only ? ' stage-single' : ''}" data-stage>${tabs}<div class="stage-frame"><div class="stage-scale">${demos}</div></div></div>`;
 }
 
 const ticker = (L) => {
   const items = (p) => L.products[p.slug].tasks.map((t) => `<span style="--c: var(--${p.v})"><i></i>${esc(t)}</span>`).join('');
-  const a = items(DX) + items(MS) + items(CL) + items(FS) + items(MV) + items(WS) + items(LS) + items(SS) + items(DS) + items(CS);
+  const a = items(PA) + items(DX) + items(MS) + items(CL) + items(FS) + items(MV) + items(WS) + items(LS) + items(SS) + items(DS) + items(CS);
   const b = items(CS) + items(MS) + items(SS) + items(CL) + items(MV) + items(LS) + items(DS) + items(FS) + items(WS);
   return `<div class="ticker" aria-hidden="true"><div class="ticker-track">${a}${a}</div><div class="ticker-track rev">${b}${b}</div></div>`;
 };
@@ -1072,7 +1072,7 @@ const PRESS_FACTS = [
   for (const f of ['hollowbit-logo-color.png', 'hollowbit-logo-dark.png', 'hollowbit-logo-light.png', 'hollowbit-mark-white.png', 'hollowbit-mark-black.png', 'hollowbit-mark.svg'])
     if (fresh(resolve(root, 'brand', f), resolve(pk, 'logos', f))) { copyFileSync(resolve(root, 'brand', f), resolve(pk, 'logos', f)); changed = true; }
   for (const [slug, name, , shot] of PRESS_APPS) {
-    const icon = resolve(desk, name, 'assets/icon.png'), iconOut = resolve(pk, 'icons', `${slug}-icon.png`);
+    const icon = resolve(desk, name.replace(/ /g, ''), 'assets/icon.png'), iconOut = resolve(pk, 'icons', `${slug}-icon.png`);
     if (fresh(icon, iconOut)) { try { execFileSync('sips', ['-Z', '1024', icon, '--out', iconOut], { stdio: 'ignore' }); changed = true; } catch {} }
     const src = shot.startsWith('/press/') ? null : resolve(root, shot.slice(1)), shotOut = resolve(pk, 'screenshots', `${slug}-app.png`);
     if (src && fresh(src, shotOut)) { try { execFileSync('sips', ['-s', 'format', 'png', src, '--out', shotOut], { stdio: 'ignore' }); changed = true; } catch {} }

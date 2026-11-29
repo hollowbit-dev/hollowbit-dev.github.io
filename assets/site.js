@@ -292,6 +292,21 @@
         await sleep(2300, sig);
       },
     },
+    'demo-pa': {
+      length: 8400,
+      setup(d) { return d; },
+      reset(d, final) { $('.pd', d).pauseDemo?.set(final && reduce, true); },
+      async run(d, sig) {
+        const pd = $('.pd', d), hint = $('.pd-hint', d), api = pd.pauseDemo;
+        const tap = async (on) => { hint.classList.add('press'); await sleep(160, sig); hint.classList.remove('press'); api?.set(on); };
+        try {
+          api?.start();
+          await sleep(2300, sig); await tap(true);
+          await sleep(2800, sig); await tap(false);
+          await sleep(2900, sig);
+        } finally { hint.classList.remove('press'); }
+      },
+    },
     'demo-dx': {
       length: 11000,
       setup(d) { return d; },
