@@ -68,7 +68,7 @@ const P = {
   'pause-anything': {
     slug: 'pause-anything', name: 'Pause Anything', v: 'pa', domain: 'hollowbit.dev/pause-anything', page: true, own: true,
     site: 'https://hollowbit.dev/pause-anything/', repo: 'hollowbit-dev/pause-anything',
-    imgs: [['pause-anything-app.webp', 1600, 1000], ['pause-anything-shatter.webp', 1600, 1000], ['pause-anything-settings.webp', 1600, 1000]],
+    imgs: [['pause-anything-fnaf.webp', 1600, 1000], ['pause-anything-fnaf-shatter.webp', 1600, 1000], ['pause-anything-settings.webp', 1600, 1000]],
     fallback: { tag: 'v1.0.0', assets: ['PauseAnything-1.0.0-mac-arm64.dmg', 'PauseAnything-1.0.0-mac-x64.dmg'] },
   },
   // Melodyshaper's only website is its page here, at /melodyshaper/, like Startshaper.
