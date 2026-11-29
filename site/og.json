@@ -79,6 +79,20 @@
   "domain": "hollowbit.dev/dropexe"
  },
  {
+  "file": "assets/img/og/en/pause-anything.png",
+  "lang": "en",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "Pause any game on your Mac with one key, even cutscenes and games with no pause button. It freezes over, then shatters back to life.",
+  "kicker": "free game pauser for Mac",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
+ },
+ {
   "file": "assets/img/og/en/download.png",
   "lang": "en",
   "id": "download",
@@ -196,6 +210,20 @@
   "kicker": "alternativa gratis a CrossOver",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
+ },
+ {
+  "file": "assets/img/og/es/pause-anything.png",
+  "lang": "es",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "Pausa cualquier juego de tu Mac con una tecla, incluso escenas y juegos sin botón de pausa. Se congela y luego se rompe el hielo.",
+  "kicker": "pausa gratis para juegos en Mac",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
  },
  {
   "file": "assets/img/og/es/download.png",
@@ -317,6 +345,20 @@
   "domain": "hollowbit.dev/dropexe"
  },
  {
+  "file": "assets/img/og/fr/pause-anything.png",
+  "lang": "fr",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "Mettez en pause n’importe quel jeu sur votre Mac avec une touche, même les cinématiques et les jeux sans bouton pause. Il gèle, puis la glace se brise.",
+  "kicker": "pause gratuite pour les jeux Mac",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
+ },
+ {
   "file": "assets/img/og/fr/download.png",
   "lang": "fr",
   "id": "download",
@@ -434,6 +476,20 @@
   "kicker": "kostenlose CrossOver-Alternative",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
+ },
+ {
+  "file": "assets/img/og/de/pause-anything.png",
+  "lang": "de",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "Pausiere jedes Spiel auf deinem Mac mit einer Taste, auch Zwischensequenzen und Spiele ohne Pausetaste. Es friert ein, dann zerspringt das Eis.",
+  "kicker": "kostenlose Spielpause für Mac",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
  },
  {
   "file": "assets/img/og/de/download.png",
@@ -555,6 +611,20 @@
   "domain": "hollowbit.dev/dropexe"
  },
  {
+  "file": "assets/img/og/ru/pause-anything.png",
+  "lang": "ru",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "Ставьте на паузу любую игру на Mac одной клавишей, даже заставки и игры без паузы. Игра замерзает, а потом лёд разбивается.",
+  "kicker": "бесплатная пауза для игр на Mac",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
+ },
+ {
   "file": "assets/img/og/ru/download.png",
   "lang": "ru",
   "id": "download",
@@ -672,6 +742,20 @@
   "kicker": "免费的 CrossOver 替代品",
   "plats": "Mac",
   "domain": "hollowbit.dev/dropexe"
+ },
+ {
+  "file": "assets/img/og/zh/pause-anything.png",
+  "lang": "zh",
+  "id": "pause-anything",
+  "kind": "product",
+  "v": "pa",
+  "slug": "pause-anything",
+  "name": "Pause Anything",
+  "h": "Pause Anything",
+  "sub": "一个按键暂停 Mac 上的任何游戏，过场动画和没有暂停键的游戏也行。游戏会结冰，再次按下冰面碎裂，继续游戏。",
+  "kicker": "免费的 Mac 游戏暂停工具",
+  "plats": "Mac",
+  "domain": "hollowbit.dev/pause-anything"
  },
  {
   "file": "assets/img/og/zh/download.png",

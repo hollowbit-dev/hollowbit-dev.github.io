@@ -64,6 +64,13 @@ const P = {
     imgs: [['dropexe-library.webp', 2560, 1600], ['dropexe-windows-game.webp', 2560, 1600], ['dropexe-stores.webp', 2560, 1600]],
     fallback: { tag: 'v1.0.0', assets: ['DropExe-1.0.0-mac-arm64.dmg'] },
   },
+  // Pause Anything's only website is its page here, at /pause-anything/. Mac only.
+  'pause-anything': {
+    slug: 'pause-anything', name: 'Pause Anything', v: 'pa', domain: 'hollowbit.dev/pause-anything', page: true, own: true,
+    site: 'https://hollowbit.dev/pause-anything/', repo: 'hollowbit-dev/pause-anything',
+    imgs: [['pause-anything-app.webp', 1600, 1000], ['pause-anything-shatter.webp', 1600, 1000], ['pause-anything-settings.webp', 1600, 1000]],
+    fallback: { tag: 'v1.0.0', assets: ['PauseAnything-1.0.0-mac-arm64.dmg', 'PauseAnything-1.0.0-mac-x64.dmg'] },
+  },
   // Melodyshaper's only website is its page here, at /melodyshaper/, like Startshaper.
   melodyshaper: {
     slug: 'melodyshaper', name: 'Melodyshaper', v: 'ms', domain: 'hollowbit.dev/melodyshaper', page: true, own: true,
@@ -84,9 +91,9 @@ const P = {
     fallback: { tag: 'v1.0.0', assets: ['Writeshaper-1.0.0-mac-arm64.dmg', 'Writeshaper-1.0.0-mac-x64.dmg', 'Writeshaper-Setup-1.0.0-win-x64.exe'] },
   },
 };
-const ORDER = ['dropexe', 'melodyshaper', 'moveshaper', 'clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper'];
+const ORDER = ['pause-anything', 'dropexe', 'melodyshaper', 'moveshaper', 'clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper'];
 // The collection on the home page and the Apps menu group the apps by what they're for.
-const GROUPS = [['play', ['dropexe']], ['create', ['melodyshaper', 'clipshaper', 'captionshaper', 'lightshaper']], ['work', ['writeshaper', 'fileshaper']], ['care', ['moveshaper', 'diskshaper', 'startshaper']]];
+const GROUPS = [['play', ['pause-anything', 'dropexe']], ['create', ['melodyshaper', 'clipshaper', 'captionshaper', 'lightshaper']], ['work', ['writeshaper', 'fileshaper']], ['care', ['moveshaper', 'diskshaper', 'startshaper']]];
 const GROUP_OF = Object.fromEntries(GROUPS.flatMap(([g, ks]) => ks.map((k) => [k, g])));
 const COLL = {
   en: { all: 'All', play: 'Games', create: 'Create', work: 'Work', care: 'Computer care', h: 'Apps', p: 'Nine free apps for Mac and Windows. Pick the one you need, or get them all.', open: 'Open', web: 'Also in your browser', demosH: 'See them work', demosP: 'Live demos of the real apps. Pick one.' },
@@ -98,7 +105,7 @@ const COLL = {
 };
 const coll = (L) => COLL[L.lang] || COLL.en;
 // Screenshot sizes for the home page cards.
-const SHOT = { clipshaper: [1600, 1018], fileshaper: [1600, 1018], captionshaper: [1600, 1018], diskshaper: [1600, 1025], writeshaper: [1600, 1085], startshaper: [1600, 1018], lightshaper: [2560, 1628], moveshaper: [2560, 1628], melodyshaper: [2560, 1628], dropexe: [2560, 1600] };
+const SHOT = { clipshaper: [1600, 1018], fileshaper: [1600, 1018], captionshaper: [1600, 1018], diskshaper: [1600, 1025], writeshaper: [1600, 1085], startshaper: [1600, 1018], lightshaper: [2560, 1628], moveshaper: [2560, 1628], melodyshaper: [2560, 1628], dropexe: [2560, 1600], 'pause-anything': [1600, 1000] };
 
 for (const p of Object.values(P)) {
   let rel = p.fallback;
@@ -122,7 +129,7 @@ for (const p of Object.values(P)) {
 // Each product site has the same languages, at /<lang>/ (English at the root).
 const siteIn = (p, lang) => p.site + (lang === 'en' || p.enOnly ? '' : `${lang}/`);
 const changelog = (p, lang) => (p.own ? p.releases : `${siteIn(p, lang)}changelog.html`);
-const CL = P.clipshaper, FS = P.fileshaper, CS = P.captionshaper, DS = P.diskshaper, WS = P.writeshaper, SS = P.startshaper, LS = P.lightshaper, MV = P.moveshaper, MS = P.melodyshaper, DX = P.dropexe;
+const CL = P.clipshaper, FS = P.fileshaper, CS = P.captionshaper, DS = P.diskshaper, WS = P.writeshaper, SS = P.startshaper, LS = P.lightshaper, MV = P.moveshaper, MS = P.melodyshaper, DX = P.dropexe, PA = P['pause-anything'];
 
 /* ---------- icons ---------- */
 const GH = 'M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2Z';
@@ -173,12 +180,12 @@ const socials = (cls = '') => `<div class="socials ${cls}">${SOCIALS.map(([n, u,
 // Paths are written root-absolute for the page's language (/es/about/), then made relative at write time.
 const pre = (L) => (L.lang === 'en' ? '' : `/${L.lang}`);
 const navItems = (L) => [
-  [siteIn(CL, L.lang), 'Clipshaper', 'clipshaper'], [siteIn(FS, L.lang), 'Fileshaper', 'fileshaper'], [siteIn(CS, L.lang), 'Captionshaper', 'captionshaper'], [siteIn(DS, L.lang), 'Diskshaper', 'diskshaper'], [siteIn(WS, L.lang), 'Writeshaper', 'writeshaper'], [`${pre(L)}/startshaper/`, 'Startshaper', 'startshaper'], [`${pre(L)}/lightshaper/`, 'Lightshaper', 'lightshaper'], [`${pre(L)}/moveshaper/`, 'Moveshaper', 'moveshaper'], [`${pre(L)}/melodyshaper/`, 'Melodyshaper', 'melodyshaper'], [`${pre(L)}/dropexe/`, 'DropExe', 'dropexe'],
+  [siteIn(CL, L.lang), 'Clipshaper', 'clipshaper'], [siteIn(FS, L.lang), 'Fileshaper', 'fileshaper'], [siteIn(CS, L.lang), 'Captionshaper', 'captionshaper'], [siteIn(DS, L.lang), 'Diskshaper', 'diskshaper'], [siteIn(WS, L.lang), 'Writeshaper', 'writeshaper'], [`${pre(L)}/startshaper/`, 'Startshaper', 'startshaper'], [`${pre(L)}/lightshaper/`, 'Lightshaper', 'lightshaper'], [`${pre(L)}/moveshaper/`, 'Moveshaper', 'moveshaper'], [`${pre(L)}/melodyshaper/`, 'Melodyshaper', 'melodyshaper'], [`${pre(L)}/dropexe/`, 'DropExe', 'dropexe'], [`${pre(L)}/pause-anything/`, 'Pause Anything', 'pause-anything'],
   [`${pre(L)}/download/`, L.nav.download, 'download'], [`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/contact/`, L.nav.contact, 'contact'], [`${pre(L)}/donate/`, L.nav.donate, 'donate'],
 ];
 const APPS_LABEL = { en: 'Apps', es: 'Apps', fr: 'Apps', de: 'Apps', ru: 'Приложения', zh: '应用' };
 const FILM_LABEL = { en: 'Watch the film', es: 'Ver el vídeo', fr: 'Voir le film', de: 'Film ansehen', ru: 'Смотреть видео', zh: '观看短片' };
-const APP_KEYS = ['clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper', 'moveshaper', 'melodyshaper', 'dropexe'];
+const APP_KEYS = ['clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper', 'moveshaper', 'melodyshaper', 'dropexe', 'pause-anything'];
 const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const topNav = (L, key) => {
   const apps = navItems(L).slice(0, APP_KEYS.length), rest = [[`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/donate/`, L.nav.donate, 'donate']];
@@ -267,7 +274,7 @@ ${body}
         <a class="foot-mail" data-email-link href="${pre(L)}/contact/">${ic('mail')}<span data-email>${esc(t.footer.contact)}</span></a>
         ${socials()}
       </div>
-      <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
+      <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/pause-anything/">Pause Anything</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
       <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
       <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
     </div>
@@ -507,7 +514,11 @@ const dxDemo = (L) => `<div class="demo demo-dx" id="demo-dx" role="tabpanel" ar
   </div>
 </div>`;
 
+// Pause Anything demo: a small runner visitors can freeze. Same ice shader as the app (assets/pause-demo.js).
+const paDemo = (L) => { const c = L.products['pause-anything']; return `<div class="pd" data-pause-demo role="button" tabindex="0" aria-pressed="false" aria-label="${esc(c.pause)}" data-pause="${esc(c.pause)}" data-resume="${esc(c.resume)}"><canvas class="pd-game"></canvas><canvas class="pd-ice"></canvas><span class="pd-hint">${esc(c.pause)}</span></div><script src="/assets/pause-demo.js" defer></script>`; };
+
 function stage(L, only) {
+  if (only === 'pa') return paDemo(L);
   // DropExe has no animated demo: its hero is the real app with a real library.
   if (only === 'dx') return `<figure class="dx-shot"><img src="/assets/img/dropexe-library.webp" width="2560" height="1600" alt="DropExe's library: Windows, Steam and Mac games on one shelf."></figure>`;
   const tab = (id, p) => `<button class="tab" role="tab" aria-selected="${id === 'dx'}" title="${p.name}" aria-controls="demo-${id}" id="tab-${id}" style="--c: var(--${id})"><img src="/assets/img/${p.slug}-icon.png" alt="" width="20" height="20"><span class="tab-name">${p.name}</span><span class="tab-bar"><i></i></span></button>`;
@@ -531,7 +542,7 @@ function collection(L) {
   const row = (k, i) => {
     const p = P[k], c = L.products[k];
     const href = p.page ? `${pre(L)}/${p.slug}/` : siteIn(p, L.lang);
-    const isNew = k === 'dropexe';
+    const isNew = k === 'pause-anything';
     return `<a class="app-row" href="${href}" data-cat="${GROUP_OF[k]}" style="--c: var(--${p.v}); --d:${i * 40}ms">
       <img src="/assets/img/${p.slug}-icon.png" width="56" height="56" alt="">
       <span class="ar-txt"><span class="ar-name">${p.name}${isNew && c.newTag ? `<em>${esc(c.newTag)}</em>` : ''}</span><span class="ar-kind">${esc(cap1(c.kind))}</span><span class="ar-blurb">${esc(c.blurb)}</span></span>
@@ -555,7 +566,7 @@ const home = (L) => page(L, {
   og: { id: 'home', kind: 'home', h: L.home.h1, hl: L.home.hl, sub: L.home.sub },
   body: `
 <section class="hero wrap">
-  <a class="hero-badge in-0" href="${pre(L)}/dropexe/"><span class="dot"></span>${esc(fill(L.home.badge, { v: DX.version }))}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="hero-badge in-0" href="${pre(L)}/pause-anything/"><span class="dot"></span>${esc(fill(L.home.badge, { v: PA.version }))}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <h1 class="hero-title" data-words data-icons="${['clipshaper', 'captionshaper', 'lightshaper', 'writeshaper'].join(' ')}">${esc(L.home.h1)}</h1>
   <p class="hero-sub in-1">${esc(L.home.sub)}</p>
   <div class="hero-cta in-2">
@@ -614,7 +625,7 @@ function productPage(L, p, next) {
     ld: p.own ? {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: c.blurb,
       url: `${ORIGIN}${L.lang === 'en' ? '' : `/${L.lang}`}/${p.slug}/`, inLanguage: L.html,
-      applicationCategory: p.slug === 'dropexe' ? 'GameApplication' : ['lightshaper', 'melodyshaper'].includes(p.slug) ? 'MultimediaApplication' : 'UtilitiesApplication',
+      applicationCategory: ['dropexe', 'pause-anything'].includes(p.slug) ? 'GameApplication' : ['lightshaper', 'melodyshaper'].includes(p.slug) ? 'MultimediaApplication' : 'UtilitiesApplication',
       operatingSystem: p.plat === 'both' ? 'macOS, Windows' : p.plat === 'mac' ? 'macOS' : 'Windows',
       softwareVersion: p.version, downloadUrl: p.releases, codeRepository: p.source, isAccessibleForFree: true,
       image: `${ORIGIN}/assets/img/${p.slug}-icon.png`,
@@ -1040,13 +1051,14 @@ const PRESS_APPS = [
   ['clipshaper', 'Clipshaper', 'https://hollowbit.dev/clipshaper/', '/press/screenshots/clipshaper-app.png'],
   ['moveshaper', 'Moveshaper', 'https://hollowbit.dev/moveshaper/', '/assets/img/moveshaper-app.webp'],
   ['melodyshaper', 'Melodyshaper', 'https://hollowbit.dev/melodyshaper/', '/assets/img/melodyshaper-app.webp'],
+  ['pause-anything', 'Pause Anything', 'https://hollowbit.dev/pause-anything/', '/assets/img/pause-anything-app.webp'],
   ['dropexe', 'DropExe', 'https://hollowbit.dev/dropexe/', '/assets/img/dropexe-library.webp'],
   ['fuseduo', 'Fuseduo', 'https://fuseduo.com/', '/fuseduo/assets/img/app-board.webp'],
 ];
 const PRESS_BLURB = { fuseduo: 'Drop one Mac app onto another and get a working automation between them, explained in plain English before anything runs.' };
 const PRESS_FACTS = [
   ['Studio', 'Hollowbit Studio'], ['Founder', 'Elvis Zygmanta'], ['Started', 'November 2026'], ['Languages', 'Sites in 6 languages'],
-  ['Apps', '10, all free'], ['Platforms', 'Mac and Windows'], ['Price', 'Free. No ads, accounts or tiers'], ['Source', 'Open source on GitHub'],
+  ['Apps', '11, all free'], ['Platforms', 'Mac and Windows'], ['Price', 'Free. No ads, accounts or tiers'], ['Source', 'Open source on GitHub'],
 ];
 // Press assets are gathered from each app's repo on every build, so new icons and screenshots show up by themselves.
 // A new app only needs a line in PRESS_APPS above (and its folder next to this one on the Desktop).
@@ -1172,7 +1184,8 @@ for (const L of LANGS) {
     [`${d}lightshaper/index.html`]: productPage(L, LS, MV),
     [`${d}moveshaper/index.html`]: productPage(L, MV, MS),
     [`${d}melodyshaper/index.html`]: productPage(L, MS, LS),
-    [`${d}dropexe/index.html`]: productPage(L, DX, MS),
+    [`${d}dropexe/index.html`]: productPage(L, DX, PA),
+    [`${d}pause-anything/index.html`]: productPage(L, PA, DX),
     [`${d}download/index.html`]: download(L),
     [`${d}about/index.html`]: about(L),
     [`${d}contact/index.html`]: contact(L),
@@ -1201,7 +1214,7 @@ for (const [f, raw] of Object.entries(out)) {
 writeFileSync(resolve(root, 'site/og.json'), JSON.stringify(OG, null, 1));
 writeFileSync(resolve(root, 'assets/style.css'), readFileSync(resolve(root, 'site/main.css'), 'utf8') + '\n' + readFileSync(resolve(root, 'site/demo.css'), 'utf8'));
 // Fileshaper and Captionshaper are left out: their own domains have their own sitemaps.
-const paths = ['/', '/startshaper/', '/lightshaper/', '/moveshaper/', '/melodyshaper/', '/dropexe/', '/download/', '/about/', '/contact/', '/donate/', '/privacy/'];
+const paths = ['/', '/startshaper/', '/lightshaper/', '/moveshaper/', '/melodyshaper/', '/dropexe/', '/pause-anything/', '/download/', '/about/', '/contact/', '/donate/', '/privacy/'];
 const workPaths = ['/work/', '/services/', '/press/', '/sitemap/', ...WORK.map((w) => `/work/${w.slug}/`)];
 const u = (code, p) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${p}`;
 writeFileSync(resolve(root, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>

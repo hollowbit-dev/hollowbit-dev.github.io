@@ -3,6 +3,7 @@
 > Hollowbit Studio makes free, open-source desktop apps for Mac and Windows. Fuseduo is Mac only.
 
 ## Apps
+- [Pause Anything](https://hollowbit.dev/pause-anything/): Pause any game on your Mac with one key, even cutscenes and games with no pause button. It freezes over, then shatters back to life. Source: https://github.com/hollowbit-dev/pause-anything
 - [DropExe](https://hollowbit.dev/dropexe/): Play Windows games on your Mac. One shelf for Steam, Windows and Mac games, one-click Steam, and a button that makes stubborn games run. Source: https://github.com/hollowbit-dev/dropexe
 - [Melodyshaper](https://hollowbit.dev/melodyshaper/): Hum a tune and hear it on a real instrument. Get chords that fit, add drums and bass, and export a whole song. Source: https://github.com/hollowbit-dev/melodyshaper
 - [Moveshaper](https://hollowbit.dev/moveshaper/): Move everything from your old computer to your new one: files, apps, bookmarks, Wi-Fi and wallpaper. Windows and Mac, both ways. Source: https://github.com/hollowbit-dev/moveshaper
