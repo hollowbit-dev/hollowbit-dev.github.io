@@ -93,10 +93,10 @@ export default {
   ],
   home: {
     hireH: 'Work with Hollowbit Studio', hireP: 'Websites for small businesses, and private custom versions of our apps for teams.',
-    title: 'Hollowbit Studio: free tools that never upload your files',
-    desc: 'Hollowbit Studio is a small software studio by Elvis Zygmanta. Free, open-source apps for Windows and Mac that run entirely on your own computer.',
+    title: 'Hollowbit Studio: simple apps for Mac and Windows',
+    desc: 'Hollowbit Studio is an independent software studio by Elvis Zygmanta. Free apps that run on your own computer, plus Tillbar for Mac and custom work for businesses.',
     badge: "New: Pause Anything, for games you can’t pause",
-    h1: 'Simple apps. Completely free.', hl: 'Completely free.',
+    h1: 'Simple apps. Beautifully made.', hl: 'Beautifully made.',
     sub: 'For Mac and Windows. Your files never leave your computer.',
     cta: 'Download the apps', see: 'See what they do', demos: 'Product demos',
     srFs: 'Animated demo: Fileshaper compresses a 214 MB video to 9.6 MB, on the computer.',
@@ -110,7 +110,7 @@ export default {
     toolsH: 'Eleven apps. All free, for good.',
     toolsP: 'Each one replaces a website or a subscription that wants your files, your time or your money.',
     freeH: 'Free means free.',
-    freeP: 'No trial, no “pro” tier, no data harvested on the side. These rules apply to every Hollowbit app and this website.',
+    freeP: 'No trial, no “pro” tier, no data harvested on the side. These rules apply to every free Hollowbit app and this website.',
     ctaH: 'Get all eleven. Pay nothing.', ctaP: 'Installers for Mac and Windows, straight from GitHub.', ctaGo: 'Go to downloads', ctaWho: 'Who makes these?',
   },
   product: { titleSuffix: '· Hollowbit Studio', desc: '{blurb} Free for {plats}, nothing uploaded.', bandP: 'Free for {plats}. No account, no watermark, nothing uploaded.', allDl: 'All downloads and setup help', also: 'Also from Hollowbit Studio', plats: { both: 'Mac and Windows', mac: 'Mac', win: 'Windows' } },
@@ -123,12 +123,12 @@ export default {
   },
   about: {
     work: 'Case studies', workP: 'How each app was planned, built and tested (in English).',
-    title: 'About · Hollowbit Studio', desc: 'Hollowbit Studio is Elvis Zygmanta’s studio for small, free tools that run on your own computer. No ads, no accounts, no tracking, open source.',
+    title: 'About · Hollowbit Studio', desc: 'Hollowbit Studio is Elvis Zygmanta’s independent software studio: free, open-source apps that run on your own computer, plus Tillbar for Mac and custom work for businesses.',
     h1: 'Hi, I’m Elvis.',
-    lead: 'I’m Elvis Zygmanta. Hollowbit is my studio for small, free tools that treat the people using them with respect.',
+    lead: 'I’m Elvis Zygmanta. Hollowbit is my studio for simple apps that treat the people using them with respect.',
     p1: 'It started with an annoyance. Shrinking a video for Discord or opening an iPhone photo on Windows meant uploading it somewhere, waiting in a queue and paying to remove a watermark, for jobs a normal computer can do in seconds.',
-    p2: 'So each Hollowbit app takes one of those websites or subscriptions and does the job offline, for free, and tries to be as polished as anything you’d pay for. Every app ships with installers for Windows and Mac, its own website, and automated tests that drive the real app before each release.',
-    rulesH: 'What Hollowbit sticks to',
+    p2: 'So each of the free Hollowbit apps takes one of those websites or subscriptions and does the job offline, for free, and tries to be as polished as anything you’d pay for. Every app ships with installers for Windows and Mac, its own website, and automated tests that drive the real app before each release.',
+    rulesH: 'What the free apps stick to',
     rules: [
       ['No uploads.', 'Files are opened, changed and saved on your computer. Everything works with the Wi-Fi off.'],
       ['No ads.', 'Not in the apps, not on the websites.'],
@@ -137,7 +137,7 @@ export default {
       ['No watermarks.', 'No trial and no “pro” tier. The free version is the whole thing.'],
       ['Open source.', 'Every line is on GitHub.'],
     ],
-    appsH: 'The apps so far', appsP: 'Eleven released, all free, all open source.',
+    appsH: 'The apps so far', appsP: 'Eleven free apps released, all open source.',
     touch: 'Get in touch', touchP: 'Email, bug reports and ideas', donate: 'Donate', donateP: 'Help keep the apps free',
   },
   contact: {
@@ -150,7 +150,7 @@ export default {
   },
   donate: {
     title: 'Donate · Hollowbit Studio', desc: 'Support Hollowbit Studio. Donations keep Fileshaper, Captionshaper, Diskshaper, Writeshaper, Startshaper, Lightshaper, Clipshaper, Moveshaper, Melodyshaper, DropExe and Pause Anything free, with no ads, no accounts and no paid tier.',
-    h1: 'Keep the tools free.', sub: 'Hollowbit apps have no ads, no subscriptions and no paid tier, and they never will. If one saved you time or money, a donation helps keep it that way.',
+    h1: 'Keep the tools free.', sub: 'Hollowbit’s free apps have no ads, no subscriptions and no paid tier, and they never will. If one saved you time or money, a donation helps keep it that way.',
     coffee: 'Buy me a coffee', coffeeP: 'Donate any amount on Ko-fi, once or monthly. No account needed.', any: 'Any amount', kofi: 'Donate on Ko-fi', nothing: 'Nothing unlocks. You get the same apps either way, and a thank-you.',
     whereH: 'Where donations go', whereP: 'Hollowbit is one person. The apps cost real money to ship properly.',
     goes: [
@@ -172,5 +172,5 @@ export default {
     qH: 'Questions', qP: 'Anything unclear? {link}.', qLink: 'Get in touch', updated: 'Last updated 22 November 2026.',
   },
   nf: { title: 'Page not found · Hollowbit Studio', desc: 'This page does not exist.', h1: 'This page doesn’t exist.', home: 'Back home', downloads: 'Downloads' },
-  footer: { work: 'Case studies', about: 'Hollowbit Studio makes free tools that never upload your files. Made by Elvis Zygmanta.', contact: 'Contact', products: 'Products', studio: 'Studio', elsewhere: 'Elsewhere', privacy: 'Privacy', note: 'No cookies, no analytics, nothing loaded from anyone else.' },
+  footer: { work: 'Case studies', about: 'Hollowbit Studio makes apps that respect your files. Made by Elvis Zygmanta.', contact: 'Contact', products: 'Products', studio: 'Studio', elsewhere: 'Elsewhere', privacy: 'Privacy', note: 'No cookies, no analytics, nothing loaded from anyone else.' },
 };

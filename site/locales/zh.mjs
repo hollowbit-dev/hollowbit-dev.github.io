@@ -93,10 +93,10 @@ export default {
   ],
   home: {
     hireH: '与 Hollowbit Studio 合作', hireP: '为小企业制作网站，并为团队定制我们应用的私有版本（英文）。',
-    title: 'Hollowbit Studio：从不上传你文件的免费工具',
-    desc: 'Hollowbit Studio 是 Elvis Zygmanta 的小型软件工作室。免费、开源的 Windows 和 Mac 应用，完全在你自己的电脑上运行。',
+    title: 'Hollowbit Studio：简单好用的 Mac 和 Windows 应用',
+    desc: 'Hollowbit Studio 是 Elvis Zygmanta 的独立软件工作室。提供在你自己电脑上运行的免费应用，还有 Mac 应用 Tillbar 和面向企业的定制服务。',
     badge: "新应用：Pause Anything，暂停任何游戏",
-    h1: '简单好用的应用。完全免费。', hl: '完全免费。',
+    h1: '简单好用的应用。精心打造。', hl: '精心打造。',
     sub: '支持 Mac 和 Windows。你的文件从不离开你的电脑。',
     cta: '下载应用', see: '看看它们能做什么', demos: '产品演示',
     srFs: '动画演示：Fileshaper 在电脑上把 214 MB 的视频压缩到 9.6 MB。',
@@ -110,7 +110,7 @@ export default {
     toolsH: '十一款应用。全部免费，永远免费。',
     toolsP: '每一款都替代了一个想要你的文件、时间或钱的网站或订阅。',
     freeH: '免费就是免费。',
-    freeP: '没有试用期，没有“专业版”，不偷偷收集数据。这些原则适用于每一款 Hollowbit 应用和本网站。',
+    freeP: '没有试用期，没有“专业版”，不偷偷收集数据。这些原则适用于每一款 Hollowbit 免费应用和本网站。',
     ctaH: '十一款都拿走，一分不花。', ctaP: 'Mac 和 Windows 安装包，直接来自 GitHub。', ctaGo: '前往下载', ctaWho: '是谁做的？',
   },
   product: { titleSuffix: '· Hollowbit Studio', desc: '{blurb} {plats} 免费使用，不上传任何内容。', bandP: '{plats} 免费使用。无需账号，没有水印，不上传任何内容。', allDl: '全部下载和安装帮助', also: 'Hollowbit Studio 的其他作品', plats: { both: 'Mac 和 Windows', mac: 'Mac', win: 'Windows' } },
@@ -123,12 +123,12 @@ export default {
   },
   about: {
     work: '案例研究', workP: '每个应用如何规划、构建和测试（英文）。',
-    title: '关于 · Hollowbit Studio', desc: 'Hollowbit Studio 是 Elvis Zygmanta 的工作室，制作在你自己电脑上运行的小型免费工具。没有广告、账号和追踪，开源。',
+    title: '关于 · Hollowbit Studio', desc: 'Hollowbit Studio 是 Elvis Zygmanta 的独立软件工作室：在你自己电脑上运行的免费开源应用，还有 Mac 应用 Tillbar 和面向企业的定制服务。',
     h1: '你好，我是 Elvis。',
-    lead: '我是 Elvis Zygmanta。Hollowbit 是我的工作室，做一些尊重使用者的小型免费工具。',
+    lead: '我是 Elvis Zygmanta。Hollowbit 是我的工作室，做一些尊重使用者的简单应用。',
     p1: '一切始于一件烦心事。为 Discord 缩小一个视频，或在 Windows 上打开一张 iPhone 照片，都得先上传到某个网站、排队等待、再付钱去水印，而这些事普通电脑几秒钟就能做完。',
-    p2: '所以每一款 Hollowbit 应用都替代了一个这样的网站或订阅，免费离线完成工作，并努力做到和付费软件一样精致。每款应用都提供 Windows 和 Mac 安装包、独立网站，以及每次发布前驱动真实应用的自动化测试。',
-    rulesH: 'Hollowbit 的原则',
+    p2: '所以每一款 Hollowbit 免费应用都替代了一个这样的网站或订阅，免费离线完成工作，并努力做到和付费软件一样精致。每款应用都提供 Windows 和 Mac 安装包、独立网站，以及每次发布前驱动真实应用的自动化测试。',
+    rulesH: '免费应用的原则',
     rules: [
       ['不上传。', '文件在你的电脑上打开、修改和保存。关掉 Wi-Fi 一切照常。'],
       ['没有广告。', '应用里没有，网站上也没有。'],
@@ -137,7 +137,7 @@ export default {
       ['没有水印。', '没有试用期，也没有“专业版”。免费版就是完整版。'],
       ['开源。', '每一行代码都在 GitHub 上。'],
     ],
-    appsH: '目前的应用', appsP: '已发布十一款，全部免费，全部开源。',
+    appsH: '目前的应用', appsP: '已发布十一款免费应用，全部开源。',
     touch: '联系我', touchP: '邮件、错误报告和想法', donate: '捐助', donateP: '帮助应用保持免费',
   },
   contact: {
@@ -150,7 +150,7 @@ export default {
   },
   donate: {
     title: '捐助 · Hollowbit Studio', desc: '支持 Hollowbit Studio。捐助让 Fileshaper、Captionshaper、Diskshaper、Writeshaper、Startshaper、Lightshaper、Clipshaper、Moveshaper、Melodyshaper、DropExe 和 Pause Anything 保持免费，没有广告、账号和付费版。',
-    h1: '让工具保持免费。', sub: 'Hollowbit 的应用没有广告、订阅和付费版，以后也不会有。如果某个应用帮你省了时间或钱，捐助能让它一直这样。',
+    h1: '让工具保持免费。', sub: 'Hollowbit 的免费应用没有广告、订阅和付费版，以后也不会有。如果某个应用帮你省了时间或钱，捐助能让它一直这样。',
     coffee: '请我喝杯咖啡', coffeeP: '在 Ko-fi 上捐助任意金额，一次或每月。无需账号。', any: '任意金额', kofi: '在 Ko-fi 捐助', nothing: '不会解锁任何东西。无论捐不捐，应用都一样，外加一声谢谢。',
     whereH: '捐助用在哪里', whereP: 'Hollowbit 只有一个人。把应用好好发布出去要花真金白银。',
     goes: [
@@ -172,5 +172,5 @@ export default {
     qH: '问题', qP: '有不清楚的地方？{link}。', qLink: '联系我', updated: '最后更新于 2026 年 11 月 22 日。',
   },
   nf: { title: '页面不存在 · Hollowbit Studio', desc: '此页面不存在。', h1: '此页面不存在。', home: '返回首页', downloads: '下载' },
-  footer: { work: '案例研究', about: 'Hollowbit Studio 制作从不上传你文件的免费工具。由 Elvis Zygmanta 制作。', contact: '联系', products: '产品', studio: '工作室', elsewhere: '其他地方', privacy: '隐私', note: '没有 Cookie，没有统计，不从任何第三方加载内容。' },
+  footer: { work: '案例研究', about: 'Hollowbit Studio 制作尊重你文件的应用。由 Elvis Zygmanta 制作。', contact: '联系', products: '产品', studio: '工作室', elsewhere: '其他地方', privacy: '隐私', note: '没有 Cookie，没有统计，不从任何第三方加载内容。' },
 };

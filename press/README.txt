@@ -1,8 +1,8 @@
 Hollowbit Studio press kit
 https://hollowbit.dev/press/
 
-Hollowbit Studio makes free apps for Mac and Windows that never upload your files.
-Founder: Elvis Zygmanta. 9 apps, all free and open source.
+Hollowbit Studio is an independent software studio making simple apps for Mac and Windows.
+Founder: Elvis Zygmanta. 12 free, open-source apps, plus Tillbar (paid, $9).
 
 logos/        Hollowbit logos (PNG 2048 px) and mark (SVG)
 icons/        App icons, 1024 px

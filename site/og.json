@@ -4,8 +4,8 @@
   "lang": "en",
   "id": "home",
   "kind": "home",
-  "h": "Simple apps. Completely free.",
-  "hl": "Completely free.",
+  "h": "Simple apps. Beautifully made.",
+  "hl": "Beautifully made.",
   "sub": "For Mac and Windows. Your files never leave your computer."
  },
  {
@@ -106,7 +106,7 @@
   "id": "about",
   "kind": "plain",
   "h": "Hi, I’m Elvis.",
-  "sub": "Hollowbit Studio is Elvis Zygmanta’s studio for small, free tools that run on your own computer. No ads, no accounts, no tracking, open source."
+  "sub": "Hollowbit Studio is Elvis Zygmanta’s independent software studio: free, open-source apps that run on your own computer, plus Tillbar for Mac and custom work for businesses."
  },
  {
   "file": "assets/img/og/en/contact.png",
@@ -122,7 +122,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "Keep the tools free.",
-  "sub": "Hollowbit apps have no ads, no subscriptions and no paid tier, and they never will. If one saved you time or money, a donation helps keep it that way."
+  "sub": "Hollowbit’s free apps have no ads, no subscriptions and no paid tier, and they never will. If one saved you time or money, a donation helps keep it that way."
  },
  {
   "file": "assets/img/og/en/privacy.png",
@@ -137,8 +137,8 @@
   "lang": "es",
   "id": "home",
   "kind": "home",
-  "h": "Apps sencillas. Totalmente gratis.",
-  "hl": "Totalmente gratis.",
+  "h": "Apps sencillas. Hechas con esmero.",
+  "hl": "Hechas con esmero.",
   "sub": "Para Mac y Windows. Tus archivos nunca salen de tu ordenador."
  },
  {
@@ -239,7 +239,7 @@
   "id": "about",
   "kind": "plain",
   "h": "Hola, soy Elvis.",
-  "sub": "Hollowbit Studio es el estudio de Elvis Zygmanta para herramientas pequeñas y gratuitas que funcionan en tu ordenador. Sin anuncios, sin cuentas, sin rastreo, de código abierto."
+  "sub": "Hollowbit Studio es el estudio de software independiente de Elvis Zygmanta: apps gratuitas y de código abierto que funcionan en tu ordenador, además de Tillbar para Mac y trabajos a medida para empresas."
  },
  {
   "file": "assets/img/og/es/contact.png",
@@ -255,7 +255,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "Que las herramientas sigan gratis.",
-  "sub": "Las apps de Hollowbit no tienen anuncios, ni suscripciones, ni versión de pago, y nunca los tendrán. Si una te ahorró tiempo o dinero, una donación ayuda a que siga así."
+  "sub": "Las apps gratuitas de Hollowbit no tienen anuncios, ni suscripciones, ni versión de pago, y nunca los tendrán. Si una te ahorró tiempo o dinero, una donación ayuda a que siga así."
  },
  {
   "file": "assets/img/og/es/privacy.png",
@@ -270,8 +270,8 @@
   "lang": "fr",
   "id": "home",
   "kind": "home",
-  "h": "Des applis simples. Entièrement gratuites.",
-  "hl": "Entièrement gratuites.",
+  "h": "Des applis simples. Faites avec soin.",
+  "hl": "Faites avec soin.",
   "sub": "Pour Mac et Windows. Vos fichiers ne quittent jamais votre ordinateur."
  },
  {
@@ -372,7 +372,7 @@
   "id": "about",
   "kind": "plain",
   "h": "Bonjour, je suis Elvis.",
-  "sub": "Hollowbit Studio est le studio d’Elvis Zygmanta pour de petits outils gratuits qui tournent sur votre ordinateur. Sans pub, sans compte, sans pistage, open source."
+  "sub": "Hollowbit Studio est le studio de logiciels indépendant d’Elvis Zygmanta : des applis gratuites et open source qui tournent sur votre ordinateur, mais aussi Tillbar pour Mac et du sur-mesure pour les entreprises."
  },
  {
   "file": "assets/img/og/fr/contact.png",
@@ -388,7 +388,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "Gardons les outils gratuits.",
-  "sub": "Les applis Hollowbit n’ont ni pub, ni abonnement, ni version payante, et n’en auront jamais. Si l’une vous a fait gagner du temps ou de l’argent, un don aide à continuer."
+  "sub": "Les applis gratuites de Hollowbit n’ont ni pub, ni abonnement, ni version payante, et n’en auront jamais. Si l’une vous a fait gagner du temps ou de l’argent, un don aide à continuer."
  },
  {
   "file": "assets/img/og/fr/privacy.png",
@@ -403,8 +403,8 @@
   "lang": "de",
   "id": "home",
   "kind": "home",
-  "h": "Einfache Apps. Komplett kostenlos.",
-  "hl": "Komplett kostenlos.",
+  "h": "Einfache Apps. Mit Liebe gemacht.",
+  "hl": "Mit Liebe gemacht.",
   "sub": "Für Mac und Windows. Deine Dateien verlassen nie deinen Computer."
  },
  {
@@ -505,7 +505,7 @@
   "id": "about",
   "kind": "plain",
   "h": "Hi, ich bin Elvis.",
-  "sub": "Hollowbit Studio ist das Studio von Elvis Zygmanta für kleine, kostenlose Werkzeuge, die auf deinem eigenen Computer laufen. Keine Werbung, keine Konten, kein Tracking, Open Source."
+  "sub": "Hollowbit Studio ist das unabhängige Software-Studio von Elvis Zygmanta: kostenlose Open-Source-Apps, die auf deinem eigenen Computer laufen, dazu Tillbar für Mac und individuelle Arbeit für Unternehmen."
  },
  {
   "file": "assets/img/og/de/contact.png",
@@ -521,7 +521,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "Halte die Werkzeuge kostenlos.",
-  "sub": "Hollowbit-Apps haben keine Werbung, keine Abos und keine Bezahlstufe, und das bleibt so. Hat dir eine Zeit oder Geld gespart, hilft eine Spende, dass es so bleibt."
+  "sub": "Die kostenlosen Hollowbit-Apps haben keine Werbung, keine Abos und keine Bezahlstufe, und das bleibt so. Hat dir eine Zeit oder Geld gespart, hilft eine Spende, dass es so bleibt."
  },
  {
   "file": "assets/img/og/de/privacy.png",
@@ -536,8 +536,8 @@
   "lang": "ru",
   "id": "home",
   "kind": "home",
-  "h": "Простые приложения. Совсем бесплатно.",
-  "hl": "Совсем бесплатно.",
+  "h": "Простые приложения. Сделаны с любовью.",
+  "hl": "Сделаны с любовью.",
   "sub": "Для Mac и Windows. Ваши файлы не покидают ваш компьютер."
  },
  {
@@ -638,7 +638,7 @@
   "id": "about",
   "kind": "plain",
   "h": "Привет, я Элвис.",
-  "sub": "Hollowbit Studio — студия Элвиса Зигманта: небольшие бесплатные инструменты, которые работают на вашем компьютере. Без рекламы, аккаунтов и слежки, с открытым кодом."
+  "sub": "Hollowbit Studio — независимая студия Элвиса Зигманта: бесплатные приложения с открытым кодом, которые работают на вашем компьютере, а также Tillbar для Mac и разработка на заказ для бизнеса."
  },
  {
   "file": "assets/img/og/ru/contact.png",
@@ -654,7 +654,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "Пусть инструменты остаются бесплатными.",
-  "sub": "В приложениях Hollowbit нет рекламы, подписок и платных версий, и не будет. Если какое-то сэкономило вам время или деньги, пожертвование помогает сохранить это."
+  "sub": "В бесплатных приложениях Hollowbit нет рекламы, подписок и платных версий, и не будет. Если какое-то сэкономило вам время или деньги, пожертвование помогает сохранить это."
  },
  {
   "file": "assets/img/og/ru/privacy.png",
@@ -669,8 +669,8 @@
   "lang": "zh",
   "id": "home",
   "kind": "home",
-  "h": "简单好用的应用。完全免费。",
-  "hl": "完全免费。",
+  "h": "简单好用的应用。精心打造。",
+  "hl": "精心打造。",
   "sub": "支持 Mac 和 Windows。你的文件从不离开你的电脑。"
  },
  {
@@ -771,7 +771,7 @@
   "id": "about",
   "kind": "plain",
   "h": "你好，我是 Elvis。",
-  "sub": "Hollowbit Studio 是 Elvis Zygmanta 的工作室，制作在你自己电脑上运行的小型免费工具。没有广告、账号和追踪，开源。"
+  "sub": "Hollowbit Studio 是 Elvis Zygmanta 的独立软件工作室：在你自己电脑上运行的免费开源应用，还有 Mac 应用 Tillbar 和面向企业的定制服务。"
  },
  {
   "file": "assets/img/og/zh/contact.png",
@@ -787,7 +787,7 @@
   "id": "donate",
   "kind": "plain",
   "h": "让工具保持免费。",
-  "sub": "Hollowbit 的应用没有广告、订阅和付费版，以后也不会有。如果某个应用帮你省了时间或钱，捐助能让它一直这样。"
+  "sub": "Hollowbit 的免费应用没有广告、订阅和付费版，以后也不会有。如果某个应用帮你省了时间或钱，捐助能让它一直这样。"
  },
  {
   "file": "assets/img/og/zh/privacy.png",

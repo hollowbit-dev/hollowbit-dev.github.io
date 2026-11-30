@@ -1,8 +1,9 @@
 # Hollowbit Studio
 
-> Hollowbit Studio makes free, open-source desktop apps for Mac and Windows. Fuseduo is Mac only.
+> Independent software studio making simple apps for Mac and Windows: free, open-source apps that run on your own computer, the paid Mac app Tillbar, and websites and custom software for businesses.
 
-## Apps
+## Free apps
+Fuseduo, Pause Anything and DropExe are Mac only.
 - [Pause Anything](https://hollowbit.dev/pause-anything/): Pause any game on your Mac with one key, even cutscenes and games with no pause button. It freezes over, then shatters back to life. Source: https://github.com/hollowbit-dev/pause-anything
 - [DropExe](https://hollowbit.dev/dropexe/): Play Windows games on your Mac. One shelf for Steam, Windows and Mac games, one-click Steam, and a button that makes stubborn games run. Source: https://github.com/hollowbit-dev/dropexe
 - [Melodyshaper](https://hollowbit.dev/melodyshaper/): Hum a tune and hear it on a real instrument. Get chords that fit, add drums and bass, and export a whole song. Source: https://github.com/hollowbit-dev/melodyshaper
@@ -15,6 +16,10 @@
 - [Startshaper](https://hollowbit.dev/startshaper/): Find out why your computer is slow. See every app that starts by itself, what it is in plain words, and switch off the ones you don’t need. Every change can be undone. Source: https://github.com/hollowbit-dev/startshaper
 - [Lightshaper](https://hollowbit.dev/lightshaper/): Edit your photos, camera RAW included, with sliders, masks and looks. Batch-edit a whole folder and export. Your originals are never changed. Source: https://github.com/hollowbit-dev/lightshaper
 - [Fuseduo](https://fuseduo.com/): Turns two Mac apps into a working automation. Drag one onto the other. Source: https://github.com/hollowbit-dev/fuseduo
+
+## Paid
+- [Tillbar](https://hollowbit.dev/tillbar/): See your Stripe sales next to the clock on your Mac. $9 once. It’s separate from the free apps, and none of them need it.
+- [Services](https://hollowbit.dev/services/): Websites for small businesses, and private custom versions of the apps for teams.
 
 ## Studio
 - [All downloads](https://hollowbit.dev/download/)

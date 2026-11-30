@@ -253,7 +253,7 @@ ${path ? `<meta property="og:url" content="${url(L.lang)}">` : ''}
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=${CSSV}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hollowbit Studio","alternateName":"Hollowbit","url":"https://hollowbit.dev/","logo":"https://hollowbit.dev/favicon.png","founder":{"@type":"Person","name":"Elvis Zygmanta"},"email":"hollowbitstudio@gmail.com","sameAs":["https://github.com/hollowbit-dev","https://discord.gg/ENSTjVpJj8","https://ko-fi.com/hollowbit","https://x.com/hollowbitstudio","https://www.youtube.com/@hollowbitstudio","https://www.tiktok.com/@hollowbitstudio","https://www.instagram.com/hollowbitstudio","https://www.reddit.com/user/hollowbitstudio","https://hollowbit.dev/fileshaper/","https://hollowbit.dev/captionshaper/","https://hollowbit.dev/diskshaper/","https://hollowbit.dev/writeshaper/","https://hollowbit.dev/startshaper/","https://hollowbit.dev/lightshaper/","https://hollowbit.dev/clipshaper/","https://hollowbit.dev/moveshaper/","https://hollowbit.dev/melodyshaper/","https://hollowbit.dev/dropexe/","https://fuseduo.com/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hollowbit Studio","alternateName":"Hollowbit","url":"https://hollowbit.dev/","logo":"https://hollowbit.dev/favicon.png","founder":{"@type":"Person","name":"Elvis Zygmanta"},"email":"hollowbitstudio@gmail.com","description":"Independent software studio making simple apps for Mac and Windows: free, open-source apps that run on your own computer, the paid Mac app Tillbar, and websites and custom software for businesses.","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"Tillbar","url":"https://hollowbit.dev/tillbar/","applicationCategory":"BusinessApplication","operatingSystem":"macOS"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites and custom software for businesses","url":"https://hollowbit.dev/services/"}}],"sameAs":["https://github.com/hollowbit-dev","https://discord.gg/ENSTjVpJj8","https://ko-fi.com/hollowbit","https://x.com/hollowbitstudio","https://www.youtube.com/@hollowbitstudio","https://www.tiktok.com/@hollowbitstudio","https://www.instagram.com/hollowbitstudio","https://www.reddit.com/user/hollowbitstudio","https://hollowbit.dev/fileshaper/","https://hollowbit.dev/captionshaper/","https://hollowbit.dev/diskshaper/","https://hollowbit.dev/writeshaper/","https://hollowbit.dev/startshaper/","https://hollowbit.dev/lightshaper/","https://hollowbit.dev/clipshaper/","https://hollowbit.dev/moveshaper/","https://hollowbit.dev/melodyshaper/","https://hollowbit.dev/dropexe/","https://fuseduo.com/"]}</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}<script>(function(d,u){d.classList.add('js');d.dataset.os=/Windows/.test(u)?'win':/Macintosh/.test(u)?'mac':'other'})(document.documentElement,navigator.userAgent);window.HB=${JSON.stringify({ lang: L.lang, langs: CODES, copied: t.contact.copied, osNote: t.download.note, enOnly })}</script>
 </head>
 <body class="${cls}">
@@ -985,7 +985,7 @@ const services = () => page(LANGS[0], {
   og: { id: 'services', kind: 'plain', h: 'Websites for small businesses.', sub: 'Fast, accessible sites for cafés, clinics, tour companies and more. Fixed prices.' },
   body: `
 <section class="wrap-narrow doc svc-hero">
-  <p class="svc-note in-0">Hollowbit’s apps are free and always will be. Separately, the studio takes on a small number of client projects: websites, and custom versions of the apps for teams.</p>
+  <p class="svc-note in-0">Hollowbit’s free apps will always be free. Separately, the studio takes on a small number of client projects: websites, and custom versions of the apps for teams.</p>
   <nav class="svc-jump in-0"><a href="#samples">Websites</a><a href="#teams">Custom versions for teams</a></nav>
   <h1 class="h1" data-words>Websites for small businesses.</h1>
   <p class="lead in-1">Fast, good-looking websites for cafés, clinics, tour companies and other local businesses. Built to accessibility standards, live in about two weeks, at a fixed price.</p>
@@ -1076,7 +1076,7 @@ const PRESS_APPS = [
 const PRESS_BLURB = { fuseduo: 'Drop one Mac app onto another and get a working automation between them, explained in plain English before anything runs.' };
 const PRESS_FACTS = [
   ['Studio', 'Hollowbit Studio'], ['Founder', 'Elvis Zygmanta'], ['Started', 'November 2026'], ['Languages', 'Sites in 6 languages'],
-  ['Apps', '11, all free'], ['Platforms', 'Mac and Windows'], ['Price', 'Free. No ads, accounts or tiers'], ['Source', 'Open source on GitHub'],
+  ['Apps', '12 free, plus Tillbar (paid)'], ['Platforms', 'Mac and Windows'], ['Price', 'Free apps have no ads, accounts or tiers. Tillbar is $9 once'], ['Source', 'Free apps are open source on GitHub'],
 ];
 // Press assets are gathered from each app's repo on every build, so new icons and screenshots show up by themselves.
 // A new app only needs a line in PRESS_APPS above (and its folder next to this one on the Desktop).
@@ -1102,7 +1102,7 @@ const PRESS_FACTS = [
 }
 const press = () => page(LANGS[0], {
   path: '/press/', key: 'press', title: 'Press kit · Hollowbit Studio', enOnly: true,
-  desc: 'Logos, app icons, screenshots, facts and descriptions for writing about Hollowbit Studio and its free apps.',
+  desc: 'Logos, app icons, screenshots, facts and descriptions for writing about Hollowbit Studio and its apps.',
   og: { id: 'press', kind: 'plain', h: 'Press kit.', sub: 'Logos, icons, screenshots and facts about Hollowbit Studio.' },
   body: `
 <section class="wrap-narrow doc svc-hero">
@@ -1118,11 +1118,11 @@ const press = () => page(LANGS[0], {
 
 <section class="wrap-narrow sec doc">
   <h2>Short description</h2>
-  <p class="pk-copy">Hollowbit Studio makes free apps for Mac and Windows that never upload your files. Each one replaces a website or subscription with an app that does the job on your own computer, with no ads, no accounts and no watermarks.</p>
+  <p class="pk-copy">Hollowbit Studio is an independent software studio making simple apps for Mac and Windows. Its free apps never upload your files, and it also makes Tillbar, a paid Mac app, and takes on custom work for businesses. Each free app replaces a website or subscription with an app that does the job on your own computer, with no ads, no accounts and no watermarks.</p>
   <h2>Long description</h2>
   <p class="pk-copy">Hollowbit Studio is an independent studio run by Elvis Zygmanta. It started with a simple annoyance: everyday jobs like shrinking a video, converting a photo or adding subtitles meant uploading files to a website, waiting in a queue and paying to remove a watermark.</p>
-  <p class="pk-copy">Each Hollowbit app takes one of those jobs and does it offline, for free. The line-up covers file conversion (Fileshaper), subtitles (Captionshaper), storage cleaning (Diskshaper), writing help (Writeshaper), PC speed-ups (Startshaper), photo editing (Lightshaper), short clips from long videos (Clipshaper), moving to a new computer (Moveshaper), making music (Melodyshaper) and app automations (Fuseduo).</p>
-  <p class="pk-copy">Every app is open source, works with the Wi-Fi off and has no paid tier. There is no tracking in the apps or on the websites.</p>
+  <p class="pk-copy">Each free Hollowbit app takes one of those jobs and does it offline, for free. The line-up covers file conversion (Fileshaper), subtitles (Captionshaper), storage cleaning (Diskshaper), writing help (Writeshaper), PC speed-ups (Startshaper), photo editing (Lightshaper), short clips from long videos (Clipshaper), moving to a new computer (Moveshaper), making music (Melodyshaper) and app automations (Fuseduo).</p>
+  <p class="pk-copy">Every free app is open source, works with the Wi-Fi off and has no paid tier. Tillbar, a $9 Mac app that shows Stripe sales in the menu bar, is separate. There is no tracking in the apps or on the websites.</p>
   <h2>About the founder</h2>
   <p class="pk-copy">Elvis Zygmanta is the founder of Hollowbit Studio. Elvis designs and releases the studio’s apps, websites and videos, and runs its community on Discord.</p>
 </section>
@@ -1252,11 +1252,16 @@ ${['sitemap-pages.xml', ...SITE_APPS.map((k) => `${k}/sitemap.xml`)].map((f) => 
 // A plain summary of the studio for AI search tools.
 writeFileSync(resolve(root, 'llms.txt'), `# Hollowbit Studio
 
-> Hollowbit Studio makes free, open-source desktop apps for Mac and Windows. Fuseduo is Mac only.
+> Independent software studio making simple apps for Mac and Windows: free, open-source apps that run on your own computer, the paid Mac app Tillbar, and websites and custom software for businesses.
 
-## Apps
+## Free apps
+Fuseduo, Pause Anything and DropExe are Mac only.
 ${ORDER.map((k) => `- [${P[k].name}](${P[k].site}): ${LANGS[0].products[k].blurb} Source: ${P[k].source}`).join('\n')}
 - [Fuseduo](https://fuseduo.com/): Turns two Mac apps into a working automation. Drag one onto the other. Source: https://github.com/hollowbit-dev/fuseduo
+
+## Paid
+- [Tillbar](${TILLBAR_URL}): ${TILLBAR.en.blurb}
+- [Services](${ORIGIN}/services/): Websites for small businesses, and private custom versions of the apps for teams.
 
 ## Studio
 - [All downloads](${ORIGIN}/download/)

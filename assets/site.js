@@ -64,13 +64,13 @@
     el.setAttribute('aria-label', text);
     // Chinese has no spaces: animate it character by character.
     const cjk = /[\u3000-\u9fff]/.test(text) && !/\s/.test(text);
-    const words = cjk ? [...text] : text.split(/\s+/);
+    const words = cjk ? text.match(/.[。，！？：]?/gu) : text.split(/\s+/);
     const hl = cjk ? [...(el.dataset.hl || '')] : (el.dataset.hl || '').split(/\s+/).filter(Boolean);
     const at = hl.length ? words.findIndex((w, i) => hl.every((h, k) => words[i + k] === h)) : -1;
     let out = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`);
     const gap = cjk ? '' : ' ';
     if (at >= 0) out = [...out.slice(0, at), `<span class="hlg">${out.slice(at, at + hl.length).join(gap)}</span>`, ...out.slice(at + hl.length)];
-    // App icons after the first sentence ("Simple apps. ▢▢▢▢ Completely free.")
+    // App icons after the first sentence ("Simple apps. ▢▢▢▢ Beautifully made.")
     if (el.dataset.icons) {
       const end = words.findIndex((w) => /[.。!]$/.test(w));
       if (end >= 0) out.splice(end + 1, 0, `<span class="h-icons" aria-hidden="true">${el.dataset.icons.split(' ').map((k) => `<img src="/assets/img/${k}-icon.png" alt="" width="64" height="64">`).join('')}</span>${cjk ? '' : '<br>'}`);

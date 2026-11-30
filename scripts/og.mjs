@@ -48,7 +48,7 @@ function card(o) {
   const big = o.kind === 'home' || o.kind === 'apps';
   const icons = `<div class="icons${big ? ' grid' : ''}">${ALL.map((s) => `<img src="${icon[s]}" alt="">`).join('')}</div>`;
   return `<div class="light studio"></div>${top(o)}
-    <section class="stext${big ? ' narrow' : ''}">
+    <section class="stext${big ? ' narrow' : (o.sub || '').length > 60 ? ' lift' : ''}">
       <h1 class="fit">${headline(o)}</h1>
       <p class="sub fit-sub">${esc(o.sub)}</p>
     </section>
@@ -83,8 +83,10 @@ h1 b { font-weight: inherit; color: ${C.fs}; }
 .sub { color: #a3a2ae; font-size: 26px; line-height: 1.38; letter-spacing: -.01em; text-wrap: pretty; }
 
 /* studio pages: text bottom-left on the grid, icons on the right */
-.stext { position: absolute; left: 72px; bottom: 72px; width: 900px; max-height: 400px; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; overflow: hidden; }
-.stext.narrow { width: 720px; }
+.stext { position: absolute; left: 72px; bottom: 72px; width: 900px; max-height: 400px; display: flex; flex-direction: column; justify-content: safe flex-end; gap: 20px; overflow: hidden; }
+.stext.narrow { width: 600px; }
+.stext.narrow h1 b { display: block; }
+.stext.lift { bottom: 152px; } /* long text: clear the icon row */
 .stext h1 { font-size: 80px; }
 .stext .sub { max-width: 640px; }
 .icons { position: absolute; right: 72px; bottom: 72px; display: flex; gap: 14px; }

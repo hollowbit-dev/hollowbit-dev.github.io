@@ -93,10 +93,10 @@ export default {
   ],
   home: {
     hireH: 'Mit Hollowbit Studio arbeiten', hireP: 'Websites für kleine Unternehmen und private Versionen unserer Apps für Teams (auf Englisch).',
-    title: 'Hollowbit Studio: kostenlose Werkzeuge, die deine Dateien nie hochladen',
-    desc: 'Hollowbit Studio ist ein kleines Software-Studio von Elvis Zygmanta. Kostenlose Open-Source-Apps für Windows und Mac, die komplett auf deinem eigenen Computer laufen.',
+    title: 'Hollowbit Studio: einfache Apps für Mac und Windows',
+    desc: 'Hollowbit Studio ist ein unabhängiges Software-Studio von Elvis Zygmanta. Kostenlose Apps, die auf deinem eigenen Computer laufen, dazu Tillbar für Mac und individuelle Arbeit für Unternehmen.',
     badge: "Neu: Pause Anything, für Spiele ohne Pause",
-    h1: 'Einfache Apps. Komplett kostenlos.', hl: 'Komplett kostenlos.',
+    h1: 'Einfache Apps. Mit Liebe gemacht.', hl: 'Mit Liebe gemacht.',
     sub: 'Für Mac und Windows. Deine Dateien verlassen nie deinen Computer.',
     cta: 'Apps herunterladen', see: 'Was sie können', demos: 'Produkt-Demos',
     srFs: 'Animierte Demo: Fileshaper komprimiert ein 214-MB-Video auf 9,6 MB, direkt auf dem Computer.',
@@ -110,7 +110,7 @@ export default {
     toolsH: 'Elf Apps. Alle kostenlos, für immer.',
     toolsP: 'Jede ersetzt eine Website oder ein Abo, das deine Dateien, deine Zeit oder dein Geld will.',
     freeH: 'Kostenlos heißt kostenlos.',
-    freeP: 'Keine Testphase, keine „Pro“-Stufe, keine heimlich gesammelten Daten. Diese Regeln gelten für jede Hollowbit-App und diese Website.',
+    freeP: 'Keine Testphase, keine „Pro“-Stufe, keine heimlich gesammelten Daten. Diese Regeln gelten für jede kostenlose Hollowbit-App und diese Website.',
     ctaH: 'Hol dir alle elf. Zahl nichts.', ctaP: 'Installer für Mac und Windows, direkt von GitHub.', ctaGo: 'Zu den Downloads', ctaWho: 'Wer macht die?',
   },
   product: { titleSuffix: '· Hollowbit Studio', desc: '{blurb} Kostenlos für {plats}, kein Upload.', bandP: 'Kostenlos für {plats}. Kein Konto, kein Wasserzeichen, kein Upload.', allDl: 'Alle Downloads und Einrichtungshilfe', also: 'Auch von Hollowbit Studio', plats: { both: 'Mac und Windows', mac: 'Mac', win: 'Windows' } },
@@ -123,12 +123,12 @@ export default {
   },
   about: {
     work: 'Fallstudien', workP: 'Wie jede App geplant, gebaut und getestet wurde (auf Englisch).',
-    title: 'Über · Hollowbit Studio', desc: 'Hollowbit Studio ist das Studio von Elvis Zygmanta für kleine, kostenlose Werkzeuge, die auf deinem eigenen Computer laufen. Keine Werbung, keine Konten, kein Tracking, Open Source.',
+    title: 'Über · Hollowbit Studio', desc: 'Hollowbit Studio ist das unabhängige Software-Studio von Elvis Zygmanta: kostenlose Open-Source-Apps, die auf deinem eigenen Computer laufen, dazu Tillbar für Mac und individuelle Arbeit für Unternehmen.',
     h1: 'Hi, ich bin Elvis.',
-    lead: 'Ich bin Elvis Zygmanta. Hollowbit ist mein Studio für kleine, kostenlose Werkzeuge, die die Menschen, die sie nutzen, mit Respekt behandeln.',
+    lead: 'Ich bin Elvis Zygmanta. Hollowbit ist mein Studio für einfache Apps, die die Menschen, die sie nutzen, mit Respekt behandeln.',
     p1: 'Es fing mit einem Ärgernis an. Ein Video für Discord verkleinern oder ein iPhone-Foto unter Windows öffnen hieß: irgendwo hochladen, in einer Warteschlange warten und zahlen, um ein Wasserzeichen loszuwerden – für Aufgaben, die ein normaler Computer in Sekunden erledigt.',
-    p2: 'Also nimmt sich jede Hollowbit-App eine dieser Websites oder eines dieser Abos vor und erledigt die Arbeit offline, kostenlos, und versucht so ausgefeilt zu sein wie alles, wofür man zahlen würde. Jede App kommt mit Installern für Windows und Mac, einer eigenen Website und automatischen Tests, die vor jeder Version die echte App bedienen.',
-    rulesH: 'Woran sich Hollowbit hält',
+    p2: 'Also nimmt sich jede kostenlose Hollowbit-App eine dieser Websites oder eines dieser Abos vor und erledigt die Arbeit offline, kostenlos, und versucht so ausgefeilt zu sein wie alles, wofür man zahlen würde. Jede App kommt mit Installern für Windows und Mac, einer eigenen Website und automatischen Tests, die vor jeder Version die echte App bedienen.',
+    rulesH: 'Woran sich die kostenlosen Apps halten',
     rules: [
       ['Keine Uploads.', 'Dateien werden auf deinem Computer geöffnet, geändert und gespeichert. Alles funktioniert ohne WLAN.'],
       ['Keine Werbung.', 'Nicht in den Apps, nicht auf den Websites.'],
@@ -137,7 +137,7 @@ export default {
       ['Keine Wasserzeichen.', 'Keine Testphase und keine „Pro“-Stufe. Die kostenlose Version ist alles.'],
       ['Open Source.', 'Jede Zeile steht auf GitHub.'],
     ],
-    appsH: 'Die Apps bisher', appsP: 'Elf veröffentlicht, alle kostenlos, alle Open Source.',
+    appsH: 'Die Apps bisher', appsP: 'Elf kostenlose Apps veröffentlicht, alle Open Source.',
     touch: 'Schreib mir', touchP: 'E-Mail, Fehlerberichte und Ideen', donate: 'Spenden', donateP: 'Hilf, die Apps kostenlos zu halten',
   },
   contact: {
@@ -150,7 +150,7 @@ export default {
   },
   donate: {
     title: 'Spenden · Hollowbit Studio', desc: 'Unterstütze Hollowbit Studio. Spenden halten Fileshaper, Captionshaper, Diskshaper, Writeshaper, Startshaper, Lightshaper, Clipshaper, Moveshaper, Melodyshaper, DropExe und Pause Anything kostenlos, ohne Werbung, ohne Konten und ohne Bezahlstufe.',
-    h1: 'Halte die Werkzeuge kostenlos.', sub: 'Hollowbit-Apps haben keine Werbung, keine Abos und keine Bezahlstufe, und das bleibt so. Hat dir eine Zeit oder Geld gespart, hilft eine Spende, dass es so bleibt.',
+    h1: 'Halte die Werkzeuge kostenlos.', sub: 'Die kostenlosen Hollowbit-Apps haben keine Werbung, keine Abos und keine Bezahlstufe, und das bleibt so. Hat dir eine Zeit oder Geld gespart, hilft eine Spende, dass es so bleibt.',
     coffee: 'Spendier mir einen Kaffee', coffeeP: 'Spende einen beliebigen Betrag auf Ko-fi, einmalig oder monatlich. Kein Konto nötig.', any: 'Beliebiger Betrag', kofi: 'Auf Ko-fi spenden', nothing: 'Nichts wird freigeschaltet. Du bekommst so oder so dieselben Apps, und ein Dankeschön.',
     whereH: 'Wohin Spenden gehen', whereP: 'Hollowbit ist eine Person. Die Apps sauber zu veröffentlichen kostet echtes Geld.',
     goes: [
@@ -172,5 +172,5 @@ export default {
     qH: 'Fragen', qP: 'Etwas unklar? {link}.', qLink: 'Schreib mir', updated: 'Zuletzt aktualisiert am 22. November 2026.',
   },
   nf: { title: 'Seite nicht gefunden · Hollowbit Studio', desc: 'Diese Seite gibt es nicht.', h1: 'Diese Seite gibt es nicht.', home: 'Zur Startseite', downloads: 'Downloads' },
-  footer: { work: 'Fallstudien', about: 'Hollowbit Studio macht kostenlose Werkzeuge, die deine Dateien nie hochladen. Gemacht von Elvis Zygmanta.', contact: 'Kontakt', products: 'Produkte', studio: 'Studio', elsewhere: 'Anderswo', privacy: 'Datenschutz', note: 'Keine Cookies, keine Analysen, nichts von Dritten geladen.' },
+  footer: { work: 'Fallstudien', about: 'Hollowbit Studio macht Apps, die deine Dateien respektieren. Gemacht von Elvis Zygmanta.', contact: 'Kontakt', products: 'Produkte', studio: 'Studio', elsewhere: 'Anderswo', privacy: 'Datenschutz', note: 'Keine Cookies, keine Analysen, nichts von Dritten geladen.' },
 };
