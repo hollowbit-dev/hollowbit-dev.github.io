@@ -1,6 +1,7 @@
 // Builds the static pages in 6 languages: node site/build.mjs
 // Reads the latest release of each app from GitHub so download buttons always point at real files.
 // English lives at /, other languages at /es/, /fr/, /de/, /ru/, /zh/.
+import { HY, feature as hyFeature, body as hyBody, css as hyCss } from './holloby.mjs';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -163,7 +164,7 @@ const ic = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="
 
 
 // Stylesheet version, so browsers fetch the new CSS after every change.
-const CSSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'site/main.css'), 'utf8') + readFileSync(resolve(root, 'site/demo.css'), 'utf8')).digest('hex').slice(0, 8);
+const CSSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'site/main.css'), 'utf8') + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss)).digest('hex').slice(0, 8);
 const JSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'assets/site.js'), 'utf8')).digest('hex').slice(0, 8);
 /* ---------- socials ---------- */
 const SOCIALS = [
@@ -198,9 +199,9 @@ const TILLBAR = {
 const APP_KEYS = ['clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper', 'moveshaper', 'melodyshaper', 'dropexe', 'pause-anything'];
 const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const topNav = (L, key) => {
-  const apps = navItems(L).slice(0, APP_KEYS.length), rest = [[`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/donate/`, L.nav.donate, 'donate']];
+  const apps = navItems(L).slice(0, APP_KEYS.length), rest = [['/holloby/', 'Holloby', 'holloby'], [`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/donate/`, L.nav.donate, 'donate']];
   const onApp = APP_KEYS.includes(key);
-  const link = ([h, l, k]) => `<a href="${h}"${k === key ? ' aria-current="page"' : ''}>${k === key ? '<span class="nav-pill"></span>' : ''}<span class="nav-label">${esc(l)}</span></a>`;
+  const link = ([h, l, k]) => `<a${k === 'holloby' ? ' class="nav-hy"' : ''} href="${h}"${k === key ? ' aria-current="page"' : ''}>${k === key ? '<span class="nav-pill"></span>' : ''}<span class="nav-label">${esc(l)}</span></a>`;
   const item = ([h, l, k]) => `<a class="apps-item" href="${h}"${k === key ? ' aria-current="page"' : ''}><img src="/assets/img/${k}-icon.png" width="36" height="36" alt=""><span><b>${l}</b><small>${esc(cap1(L.products[k].kind))}</small></span></a>`;
   const byKey = Object.fromEntries(apps.map((a) => [a[2], a]));
   const menu = GROUPS.map(([g, ks]) => `<div class="apps-group"><span class="apps-gh">${esc(coll(L)[g])}</span>${ks.map((k) => item(byKey[k])).join('')}</div>`).join('') + `<div class="apps-group apps-paid"><span class="apps-gh">${TILLBAR[L.lang].group}</span><a class="apps-item" href="${TILLBAR_URL}"><img src="/assets/img/tillbar-icon.png" width="36" height="36" alt=""><span><b>Tillbar</b><small>${TILLBAR[L.lang].kind}</small></span></a></div>`;
@@ -221,7 +222,7 @@ function page(L, { path, key = '', title, desc, body, cls = '', og, enOnly = fal
   const ogAlt = og ? [og.h, og.sub].filter(Boolean).join(' ') : title;
   const NAV = navItems(L);
   const nav = topNav(L, key);
-  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ...NAV.slice(0, APP_KEYS.length), [TILLBAR_URL, 'Tillbar ($9)', 'tillbar'], ...NAV.slice(APP_KEYS.length)].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
+  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ['/holloby/', 'Holloby', 'holloby'], ...NAV.slice(0, APP_KEYS.length), [TILLBAR_URL, 'Tillbar ($9)', 'tillbar'], ...NAV.slice(APP_KEYS.length)].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
   const url = (code) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${path}`;
   const alt = enOnly ? '' : path ? `${LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${url(l.lang)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en')}">` : '';
   const langMenu = `<details class="lang"><summary aria-label="${esc(t.nav.language)}">${ic('globe')}<span>${L.lang.toUpperCase()}</span></summary><div class="lang-menu">${LANGS.map((l) => `<a href="${l.lang === 'en' ? '' : `/${l.lang}`}${enOnly && l.lang !== 'en' ? '/' : path ?? '/'}" hreflang="${l.html}" lang="${l.html}" data-set-lang="${l.lang}"${l.lang === L.lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></details>`;
@@ -285,7 +286,7 @@ ${body}
         ${socials()}
       </div>
       <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/pause-anything/">Pause Anything</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
-      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
+      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/holloby/">Holloby</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
       <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Hollowbit Studio · Elvis Zygmanta</span><span>${esc(t.footer.note)}</span></div>
@@ -584,7 +585,7 @@ const home = (L) => page(L, {
   og: { id: 'home', kind: 'home', h: L.home.h1, hl: L.home.hl, sub: L.home.sub },
   body: `
 <section class="hero wrap">
-  <a class="hero-badge in-0" href="${pre(L)}/pause-anything/"><span class="dot"></span>${esc(fill(L.home.badge, { v: PA.version }))}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="hero-badge in-0" href="/holloby/"><span class="dot"></span>${esc((HY[L.lang] || HY.en).badge)}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <h1 class="hero-title" data-words data-icons="${['clipshaper', 'captionshaper', 'lightshaper', 'writeshaper'].join(' ')}">${esc(L.home.h1)}</h1>
   <p class="hero-sub in-1">${esc(L.home.sub)}</p>
   <div class="hero-cta in-2">
@@ -596,6 +597,7 @@ const home = (L) => page(L, {
 </section>
 
 ${collection(L)}
+${hyFeature(L.lang)}
 
 <section class="wrap sec demos-sec">
   <div class="sec-head">
@@ -1180,7 +1182,7 @@ const appLinks = (p) => {
   });
 };
 const sitemapPage = () => {
-  const studio = [['/', 'Home'], ['/download/', 'Download all apps'], ['/about/', 'About'], ['/work/', 'Case studies'], ['/services/', 'Services'], ['/press/', 'Press kit'], ['/contact/', 'Contact'], ['/donate/', 'Donate'], ['/privacy/', 'Privacy']];
+  const studio = [['/', 'Home'], ['/holloby/', 'Holloby'], ['/download/', 'Download all apps'], ['/about/', 'About'], ['/work/', 'Case studies'], ['/services/', 'Services'], ['/press/', 'Press kit'], ['/contact/', 'Contact'], ['/donate/', 'Donate'], ['/privacy/', 'Privacy']];
   const groups = [['Hollowbit Studio', studio], ...ORDER.map((k) => {
     const p = P[k];
     const links = SITE_APPS.includes(k) ? appLinks(p) : [[`/${k}/`, p.name]];
@@ -1215,6 +1217,7 @@ out['404.html'] = notFound(LANGS[0]);
 // People type the name without the dash.
 out['pauseanything/index.html'] = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pause Anything</title><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}/pause-anything/"><meta http-equiv="refresh" content="0; url=${ORIGIN}/pause-anything/"><script>location.replace('${ORIGIN}/pause-anything/' + location.hash)</script></head><body><a href="${ORIGIN}/pause-anything/">Pause Anything</a></body></html>`;
 out['work/index.html'] = workIndex();
+out['holloby/index.html'] = page(LANGS[0], { path: '/holloby/', key: 'holloby', enOnly: true, cls: 'hy-body', title: 'Holloby, the AI assistant by Hollowbit Studio', desc: 'Holloby is an AI assistant that you can use in your browser. It chats, plans a job and asks before it does it.', og: { id: 'holloby', kind: 'plain', h: 'Give it the job. It asks first.', sub: 'Holloby, the AI assistant by Hollowbit Studio.' }, body: hyBody });
 out['services/index.html'] = services();
 out['press/index.html'] = press();
 for (const w of WORK) out[`work/${w.slug}/index.html`] = workPage(w);
@@ -1232,10 +1235,10 @@ for (const [f, raw] of Object.entries(out)) {
   writeFileSync(p, relink(raw, f));
 }
 writeFileSync(resolve(root, 'site/og.json'), JSON.stringify(OG, null, 1));
-writeFileSync(resolve(root, 'assets/style.css'), readFileSync(resolve(root, 'site/main.css'), 'utf8') + '\n' + readFileSync(resolve(root, 'site/demo.css'), 'utf8'));
+writeFileSync(resolve(root, 'assets/style.css'), readFileSync(resolve(root, 'site/main.css'), 'utf8') + '\n' + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss));
 // Fileshaper and Captionshaper are left out: their own domains have their own sitemaps.
 const paths = ['/', '/startshaper/', '/lightshaper/', '/moveshaper/', '/melodyshaper/', '/dropexe/', '/pause-anything/', '/download/', '/about/', '/contact/', '/donate/', '/privacy/'];
-const workPaths = ['/work/', '/services/', '/press/', '/sitemap/', ...WORK.map((w) => `/work/${w.slug}/`)];
+const workPaths = ['/holloby/', '/work/', '/services/', '/press/', '/sitemap/', ...WORK.map((w) => `/work/${w.slug}/`)];
 const u = (code, p) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${p}`;
 writeFileSync(resolve(root, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -1262,6 +1265,9 @@ ${ORDER.map((k) => `- [${P[k].name}](${P[k].site}): ${LANGS[0].products[k].blurb
 ## Paid
 - [Tillbar](${TILLBAR_URL}): ${TILLBAR.en.blurb}
 - [Services](${ORIGIN}/services/): Websites for small businesses, and private custom versions of the apps for teams.
+
+## AI assistant
+- [Holloby](${ORIGIN}/holloby/): A web assistant that chats and shrinks videos in the browser after asking first. Uses an open model through OpenRouter, so it is not offline.
 
 ## Studio
 - [All downloads](${ORIGIN}/download/)

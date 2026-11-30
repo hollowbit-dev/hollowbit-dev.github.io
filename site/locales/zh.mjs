@@ -164,7 +164,7 @@ export default {
   privacy: {
     title: '隐私 · Hollowbit Studio', desc: 'Hollowbit Studio 的隐私政策：没有 Cookie，没有统计，应用从不上传你的文件。',
     h1: '隐私。', lead: '简单说：Hollowbit 不收集你的任何信息。',
-    siteH: '本网站', siteP: 'hollowbit.dev 不设置 Cookie，不做统计，也不从其他公司加载任何内容。唯一的例外是 Clipshaper Web（/clipshaper/try/）：使用时它会从 Hugging Face 获取 AI 模型，并从 jsDelivr 获取两个代码库。你的视频始终不会离开浏览器。字体和图片都来自本网站。网站托管在 GitHub Pages 上，GitHub 可能出于安全原因保留标准服务器日志（如 IP 地址），详见{link}。', siteLink: 'GitHub 隐私声明',
+    siteH: '本网站', siteP: 'hollowbit.dev 不设置 Cookie，不做统计，也不从其他公司加载任何内容。一个例外是 Clipshaper Web（/clipshaper/try/）：使用时它会从 Hugging Face 获取 AI 模型，并从 jsDelivr 获取两个代码库。你的视频始终不会离开浏览器。另一个例外是 Holloby（/holloby/）：你在其中输入的内容，以及所附视频的大小、时长和尺寸，会经由我们的 Cloudflare 服务器发送给 OpenRouter 和模型提供商，对方可能会保留。视频本身留在你的浏览器中。字体和图片都来自本网站。网站托管在 GitHub Pages 上，GitHub 可能出于安全原因保留标准服务器日志（如 IP 地址），详见{link}。', siteLink: 'GitHub 隐私声明',
     appsH: '应用', appsP: 'Fileshaper、Captionshaper、Diskshaper、Writeshaper、Startshaper、Lightshaper、Clipshaper、Moveshaper、Melodyshaper、DropExe 和 Pause Anything 都在你自己的电脑上工作。你的文件从不上传。所有应用都没有账号、广告或统计。',
     appsP2: '应用只会为你看得见的事情联网：每个应用每天可以在 GitHub 上检查一次新版本（可以关闭），Captionshaper 会在你第一次选择语音模型时下载它，Writeshaper 会一次性下载写作模型，Clipshaper 会一次性下载两个模型，并在你粘贴链接时下载该链接的视频。Moveshaper 只会把文件直接通过你的网络发到你的另一台电脑，并从开发者那里下载你选的应用。不会发送任何关于你或你文件的信息。 DropExe 在设置时会从其制作者处下载 Windows 引擎。Pause Anything 从不联网。',
     dlH: '下载', dlP: '安装包由 GitHub Releases 提供，适用 GitHub 自己的隐私声明。',

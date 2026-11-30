@@ -21,6 +21,9 @@ Fuseduo, Pause Anything and DropExe are Mac only.
 - [Tillbar](https://hollowbit.dev/tillbar/): See your Stripe sales next to the clock on your Mac. $9 once. It’s separate from the free apps, and none of them need it.
 - [Services](https://hollowbit.dev/services/): Websites for small businesses, and private custom versions of the apps for teams.
 
+## AI assistant
+- [Holloby](https://hollowbit.dev/holloby/): A web assistant that chats and shrinks videos in the browser after asking first. Uses an open model through OpenRouter, so it is not offline.
+
 ## Studio
 - [All downloads](https://hollowbit.dev/download/)
 - [About](https://hollowbit.dev/about/)

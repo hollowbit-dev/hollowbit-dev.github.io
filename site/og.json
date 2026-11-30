@@ -806,6 +806,14 @@
   "sub": "How each app was planned, built and tested. The problem it solves, the decisions that shaped it, and the numbers behind it."
  },
  {
+  "file": "assets/img/og/en/holloby.png",
+  "lang": "en",
+  "id": "holloby",
+  "kind": "plain",
+  "h": "Give it the job. It asks first.",
+  "sub": "Holloby, the AI assistant by Hollowbit Studio."
+ },
+ {
   "file": "assets/img/og/en/services.png",
   "lang": "en",
   "id": "services",

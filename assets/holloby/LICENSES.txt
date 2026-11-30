@@ -1,0 +1,5 @@
+video-engine.js contains Mediabunny, under the Mozilla Public License 2.0.
+Source: https://github.com/Vanilagy/mediabunny
+Licence: https://www.mozilla.org/MPL/2.0/
+
+hero.js contains React and Framer Motion (MIT) and Lucide (ISC).
