@@ -3,7 +3,7 @@
 /* coloured light behind the window, in the colour of the demo that's playing */
 .stage-frame::before {
   content: ""; position: absolute; z-index: -1; left: -5%; right: -5%; top: 18%; bottom: -12%;
-  border-radius: 50%; background: var(--glow); opacity: .42; filter: blur(110px);
+  border-radius: 50%; background: var(--glow); opacity: 0; filter: blur(110px); display: none;
   transition: background-color 1.2s var(--ease), opacity 1.2s var(--ease);
   animation: breathe 7s ease-in-out infinite;
 }

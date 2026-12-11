@@ -580,13 +580,13 @@ function collection(L) {
 }
 
 /* ---------- pages ---------- */
+const nApps = (t) => String(t).replace('{n}', ORDER.length);
 const home = (L) => page(L, {
   path: '/', key: 'home', title: L.home.title, desc: L.home.desc,
-  og: { id: 'home', kind: 'home', h: L.home.h1, hl: L.home.hl, sub: L.home.sub },
+  og: { id: 'home', kind: 'home', h: nApps(L.home.h1), hl: nApps(L.home.hl), sub: L.home.sub },
   body: `
 <section class="hero wrap">
-  <a class="hero-badge in-0" href="/holloby/"><span class="dot"></span>${esc((HY[L.lang] || HY.en).badge)}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  <h1 class="hero-title" data-words data-icons="${['clipshaper', 'captionshaper', 'lightshaper', 'writeshaper'].join(' ')}">${esc(L.home.h1)}</h1>
+  <h1 class="hero-title" data-words data-icons="${['clipshaper', 'captionshaper', 'lightshaper', 'writeshaper'].join(' ')}">${esc(nApps(L.home.h1))}</h1>
   <p class="hero-sub in-1">${esc(L.home.sub)}</p>
   <div class="hero-cta in-2">
     <a class="btn btn-primary btn-lg" href="${pre(L)}/download/">${ic('down')}${esc(L.home.cta)}</a>

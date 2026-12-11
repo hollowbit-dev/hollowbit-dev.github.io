@@ -107,10 +107,10 @@ export const css = `
 @media (max-width: 1000px) { .hy-own { grid-template-columns: minmax(0, 1fr); gap: 36px; } .hy-flow { grid-template-columns: 1fr; } .hy-flow li { min-height: 0; } }
 @media (max-width: 760px) { .hy-nav { justify-content: flex-start; top: 72px; } .hy-split { grid-template-columns: 1fr; gap: 36px; } .hy-split > div, .hy-split > div + div { padding: 0; border: 0; } .hy-split h3 { min-height: 0; margin-bottom: 14px; } .hy-jobs > * { gap: 16px; align-items: flex-start; flex-wrap: wrap; } .hy-jobs img { width: 48px; height: 48px; } .hy-jobs em { width: 100%; padding-left: 64px; } .hy-end .btn { width: 100%; justify-content: center; } }
 .hy-sec { padding-top: 56px; }
-.hy-feature { display: flex; align-items: center; gap: 30px; padding: 38px 40px; border-radius: 28px; background: var(--bg-1); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hy) 45%, transparent); transition: box-shadow .3s; }
-.hy-feature:hover { box-shadow: inset 0 0 0 1.5px var(--hy); }
+.hy-feature { display: flex; align-items: center; gap: 32px; padding: 40px; border-radius: 28px; background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s; }
+.hy-feature:hover { box-shadow: inset 0 0 0 1px var(--line-2); }
 .hy-ft { flex: 1; display: grid; gap: 4px; } .hy-ft small { color: var(--hy); font-size: 14.5px; font-weight: 600; } .hy-ft b { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; } .hy-ft > span { color: var(--text-2); font-size: 17px; max-width: 56ch; }
-.hy-feature em { font-style: normal; white-space: nowrap; padding: 13px 22px; border-radius: 999px; background: var(--hy); color: var(--ink); font-weight: 650; }
+.hy-feature em { font-style: normal; white-space: nowrap; padding: 13px 22px; border-radius: 999px; background: var(--hy); color: var(--ink); font-weight: 600; }
 .nav-links a.nav-hy .nav-label { color: var(--hy); }
 #hy-hero h1 { color: #fff; }
 #hy-hero h1 + p { color: #fff !important; }

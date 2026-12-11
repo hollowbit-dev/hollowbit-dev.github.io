@@ -4,9 +4,9 @@
   "lang": "en",
   "id": "home",
   "kind": "home",
-  "h": "Simple apps. Beautifully made.",
-  "hl": "Beautifully made.",
-  "sub": "For Mac and Windows. Your files never leave your computer."
+  "h": "11 free apps. For Mac and Windows.",
+  "hl": "11 free apps.",
+  "sub": "Your files never leave your computer."
  },
  {
   "file": "assets/img/og/en/startshaper.png",
@@ -137,9 +137,9 @@
   "lang": "es",
   "id": "home",
   "kind": "home",
-  "h": "Apps sencillas. Hechas con esmero.",
-  "hl": "Hechas con esmero.",
-  "sub": "Para Mac y Windows. Tus archivos nunca salen de tu ordenador."
+  "h": "11 apps gratis. Para Mac y Windows.",
+  "hl": "11 apps gratis.",
+  "sub": "Tus archivos nunca salen de tu ordenador."
  },
  {
   "file": "assets/img/og/es/startshaper.png",
@@ -270,9 +270,9 @@
   "lang": "fr",
   "id": "home",
   "kind": "home",
-  "h": "Des applis simples. Faites avec soin.",
-  "hl": "Faites avec soin.",
-  "sub": "Pour Mac et Windows. Vos fichiers ne quittent jamais votre ordinateur."
+  "h": "11 apps gratuites. Pour Mac et Windows.",
+  "hl": "11 apps gratuites.",
+  "sub": "Vos fichiers ne quittent jamais votre ordinateur."
  },
  {
   "file": "assets/img/og/fr/startshaper.png",
@@ -403,9 +403,9 @@
   "lang": "de",
   "id": "home",
   "kind": "home",
-  "h": "Einfache Apps. Mit Liebe gemacht.",
-  "hl": "Mit Liebe gemacht.",
-  "sub": "Für Mac und Windows. Deine Dateien verlassen nie deinen Computer."
+  "h": "11 kostenlose Apps. Für Mac und Windows.",
+  "hl": "11 kostenlose Apps.",
+  "sub": "Deine Dateien verlassen nie deinen Computer."
  },
  {
   "file": "assets/img/og/de/startshaper.png",
@@ -536,9 +536,9 @@
   "lang": "ru",
   "id": "home",
   "kind": "home",
-  "h": "Простые приложения. Сделаны с любовью.",
-  "hl": "Сделаны с любовью.",
-  "sub": "Для Mac и Windows. Ваши файлы не покидают ваш компьютер."
+  "h": "11 бесплатных приложений. Для Mac и Windows.",
+  "hl": "11 бесплатных приложений.",
+  "sub": "Ваши файлы не покидают ваш компьютер."
  },
  {
   "file": "assets/img/og/ru/startshaper.png",
@@ -669,8 +669,8 @@
   "lang": "zh",
   "id": "home",
   "kind": "home",
-  "h": "简单好用的应用。精心打造。",
-  "hl": "精心打造。",
+  "h": "11 款免费应用。",
+  "hl": "11 款免费应用。",
   "sub": "支持 Mac 和 Windows。你的文件从不离开你的电脑。"
  },
  {

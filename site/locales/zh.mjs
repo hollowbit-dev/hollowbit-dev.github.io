@@ -96,7 +96,7 @@ export default {
     title: 'Hollowbit Studio：简单好用的 Mac 和 Windows 应用',
     desc: 'Hollowbit Studio 是 Elvis Zygmanta 的独立软件工作室。提供在你自己电脑上运行的免费应用，还有 Mac 应用 Tillbar 和面向企业的定制服务。',
     badge: "新应用：Pause Anything，暂停任何游戏",
-    h1: '简单好用的应用。精心打造。', hl: '精心打造。',
+    h1: '{n} 款免费应用。', hl: '{n} 款免费应用。',
     sub: '支持 Mac 和 Windows。你的文件从不离开你的电脑。',
     cta: '下载应用', see: '看看它们能做什么', demos: '产品演示',
     srFs: '动画演示：Fileshaper 在电脑上把 214 MB 的视频压缩到 9.6 MB。',
