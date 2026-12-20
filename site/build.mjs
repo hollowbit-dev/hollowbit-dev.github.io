@@ -287,7 +287,7 @@ ${body}
       </div>
       <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/pause-anything/">Pause Anything</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
       <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/holloby/">Holloby</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
-      <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
+      <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://mendrail.com/check">Mendrail</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Hollowbit Studio · Elvis Zygmanta</span><span>${esc(t.footer.note)}</span></div>
   </div>
@@ -889,6 +889,7 @@ const privacy = (L) => {
     <h2>${esc(p.appsH)}</h2>
     <p>${esc(p.appsP)}</p>
     <p>${esc(p.appsP2)}</p>
+    <p>${esc(p.appsP3).replace('{tillbar}', `<a href="${TILLBAR_URL}privacy.html">${esc(p.tillbarLink)}</a>`)}</p>
     <h2>${esc(p.dlH)}</h2>
     <p>${esc(p.dlP)}</p>
     <h2>${esc(p.mailH)}</h2>
