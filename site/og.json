@@ -101,6 +101,15 @@
   "sub": "Free, with no account. Pick an app and your computer."
  },
  {
+  "file": "assets/img/og/en/labs.png",
+  "lang": "en",
+  "id": "labs",
+  "kind": "labs",
+  "h": "This is Pebble.",
+  "sub": "He’s a small desk robot who talks back. Hollowbit Labs is building him, one short video at a time.",
+  "domain": "hollowbit.dev/labs"
+ },
+ {
   "file": "assets/img/og/en/about.png",
   "lang": "en",
   "id": "about",
@@ -232,6 +241,15 @@
   "kind": "apps",
   "h": "Descargar.",
   "sub": "Gratis y sin cuenta. Elige una app y tu ordenador."
+ },
+ {
+  "file": "assets/img/og/es/labs.png",
+  "lang": "es",
+  "id": "labs",
+  "kind": "labs",
+  "h": "Este es Pebble.",
+  "sub": "Es un pequeño robot de escritorio que te contesta. En Hollowbit Labs lo construimos, un vídeo corto cada vez.",
+  "domain": "hollowbit.dev/labs"
  },
  {
   "file": "assets/img/og/es/about.png",
@@ -367,6 +385,15 @@
   "sub": "Gratuit, sans compte. Choisissez une appli et votre ordinateur."
  },
  {
+  "file": "assets/img/og/fr/labs.png",
+  "lang": "fr",
+  "id": "labs",
+  "kind": "labs",
+  "h": "Voici Pebble.",
+  "sub": "C’est un petit robot de bureau qui vous répond. Hollowbit Labs le construit, une courte vidéo à la fois.",
+  "domain": "hollowbit.dev/labs"
+ },
+ {
   "file": "assets/img/og/fr/about.png",
   "lang": "fr",
   "id": "about",
@@ -498,6 +525,15 @@
   "kind": "apps",
   "h": "Download.",
   "sub": "Kostenlos, ohne Konto. Wähl eine App und deinen Computer."
+ },
+ {
+  "file": "assets/img/og/de/labs.png",
+  "lang": "de",
+  "id": "labs",
+  "kind": "labs",
+  "h": "Das ist Pebble.",
+  "sub": "Ein kleiner Schreibtischroboter, der Antworten gibt. Hollowbit Labs baut ihn, ein kurzes Video nach dem anderen.",
+  "domain": "hollowbit.dev/labs"
  },
  {
   "file": "assets/img/og/de/about.png",
@@ -633,6 +669,15 @@
   "sub": "Бесплатно, без аккаунта. Выберите приложение и свой компьютер."
  },
  {
+  "file": "assets/img/og/ru/labs.png",
+  "lang": "ru",
+  "id": "labs",
+  "kind": "labs",
+  "h": "Это Pebble.",
+  "sub": "Маленький настольный робот, который умеет отвечать. Hollowbit Labs собирает его и показывает это в коротких видео.",
+  "domain": "hollowbit.dev/labs"
+ },
+ {
   "file": "assets/img/og/ru/about.png",
   "lang": "ru",
   "id": "about",
@@ -764,6 +809,15 @@
   "kind": "apps",
   "h": "下载。",
   "sub": "免费，无需账号。选择应用和你的电脑。"
+ },
+ {
+  "file": "assets/img/og/zh/labs.png",
+  "lang": "zh",
+  "id": "labs",
+  "kind": "labs",
+  "h": "这是 Pebble。",
+  "sub": "一个会回话的小型桌面机器人。Hollowbit Labs 用一条条短视频记录他的诞生。",
+  "domain": "hollowbit.dev/labs"
  },
  {
   "file": "assets/img/og/zh/about.png",

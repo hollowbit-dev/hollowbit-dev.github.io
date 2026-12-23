@@ -24,6 +24,9 @@ Fuseduo, Pause Anything and DropExe are Mac only.
 ## AI assistant
 - [Holloby](https://hollowbit.dev/holloby/): A web assistant that chats and shrinks videos in the browser after asking first. Uses an open model through OpenRouter, so it is not offline.
 
+## Robotics
+- [Hollowbit Labs](https://hollowbit.dev/labs/): Building Pebble, a small desk robot that talks back, in short videos. [Instagram](https://www.instagram.com/hollowbit.labs), [YouTube](https://www.youtube.com/@hollowbitlabs).
+
 ## Studio
 - [All downloads](https://hollowbit.dev/download/)
 - [About](https://hollowbit.dev/about/)

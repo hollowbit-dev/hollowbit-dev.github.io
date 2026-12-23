@@ -2,6 +2,7 @@
 // Reads the latest release of each app from GitHub so download buttons always point at real files.
 // English lives at /, other languages at /es/, /fr/, /de/, /ru/, /zh/.
 import { HY, feature as hyFeature, body as hyBody, css as hyCss } from './holloby.mjs';
+import { labs, css as lbCss, LABS_IG, LABS_YT, LABS_PAGE } from './labs.mjs';
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,7 +112,7 @@ const SHOT = { clipshaper: [1600, 1018], fileshaper: [1600, 1018], captionshaper
 for (const p of Object.values(P)) {
   let rel = p.fallback;
   try {
-    const r = await fetch(`https://api.github.com/repos/${p.repo}/releases/latest`, { headers: { 'User-Agent': 'hollowbit-site-build', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) } });
+    const r = await fetch(`https://api.github.com/repos/${p.repo}/releases/latest`, { headers: { 'User-Agent': 'site-build', ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) } });
     if (r.ok) { const j = await r.json(); rel = { tag: j.tag_name, assets: j.assets.map((a) => a.name), date: j.published_at }; }
   } catch { /* offline: use fallback */ }
   if (rel === p.fallback) console.warn(`WARNING: ${p.name}: GitHub API unavailable, using fallback ${p.fallback.tag}. Set GITHUB_TOKEN=$(gh auth token) and rebuild before publishing.`);
@@ -164,7 +165,7 @@ const ic = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="
 
 
 // Stylesheet version, so browsers fetch the new CSS after every change.
-const CSSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'site/main.css'), 'utf8') + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss)).digest('hex').slice(0, 8);
+const CSSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'site/main.css'), 'utf8') + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss + lbCss)).digest('hex').slice(0, 8);
 const JSV = (await import('node:crypto')).createHash('md5').update(readFileSync(resolve(root, 'assets/site.js'), 'utf8')).digest('hex').slice(0, 8);
 /* ---------- socials ---------- */
 const SOCIALS = [
@@ -177,6 +178,7 @@ const SOCIALS = [
   ['GitHub', 'https://github.com/hollowbit-dev', `<path fill="currentColor" transform="scale(1.5)" d="${GH}"/>`],
 ];
 const socials = (cls = '') => `<div class="socials ${cls}">${SOCIALS.map(([n, u, d]) => `<a href="${u}" aria-label="${n}" title="${n}" rel="me noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${d}</svg></a>`).join('')}</div>`;
+const socialIcon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${SOCIALS.find((x) => x[0] === n)[2]}</svg>`;
 /* ---------- shell ---------- */
 // Paths are written root-absolute for the page's language (/es/about/), then made relative at write time.
 const pre = (L) => (L.lang === 'en' ? '' : `/${L.lang}`);
@@ -199,7 +201,7 @@ const TILLBAR = {
 const APP_KEYS = ['clipshaper', 'fileshaper', 'captionshaper', 'diskshaper', 'writeshaper', 'startshaper', 'lightshaper', 'moveshaper', 'melodyshaper', 'dropexe', 'pause-anything'];
 const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const topNav = (L, key) => {
-  const apps = navItems(L).slice(0, APP_KEYS.length), rest = [['/holloby/', 'Holloby', 'holloby'], [`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/donate/`, L.nav.donate, 'donate']];
+  const apps = navItems(L).slice(0, APP_KEYS.length), rest = [['/holloby/', 'Holloby', 'holloby'], [`${pre(L)}/labs/`, 'Labs', 'labs'],[`${pre(L)}/about/`, L.nav.about, 'about'], ['/services/', L.nav.services, 'services'], [`${pre(L)}/donate/`, L.nav.donate, 'donate']];
   const onApp = APP_KEYS.includes(key);
   const link = ([h, l, k]) => `<a${k === 'holloby' ? ' class="nav-hy"' : ''} href="${h}"${k === key ? ' aria-current="page"' : ''}>${k === key ? '<span class="nav-pill"></span>' : ''}<span class="nav-label">${esc(l)}</span></a>`;
   const item = ([h, l, k]) => `<a class="apps-item" href="${h}"${k === key ? ' aria-current="page"' : ''}><img src="/assets/img/${k}-icon.png" width="36" height="36" alt=""><span><b>${l}</b><small>${esc(cap1(L.products[k].kind))}</small></span></a>`;
@@ -222,7 +224,7 @@ function page(L, { path, key = '', title, desc, body, cls = '', og, enOnly = fal
   const ogAlt = og ? [og.h, og.sub].filter(Boolean).join(' ') : title;
   const NAV = navItems(L);
   const nav = topNav(L, key);
-  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ['/holloby/', 'Holloby', 'holloby'], ...NAV.slice(0, APP_KEYS.length), [TILLBAR_URL, 'Tillbar ($9)', 'tillbar'], ...NAV.slice(APP_KEYS.length)].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
+  const sheet = [[`${pre(L)}/`, t.nav.home, 'home'], ['/holloby/', 'Holloby', 'holloby'], [`${pre(L)}/labs/`, 'Hollowbit Labs', 'labs'], ...NAV.slice(0, APP_KEYS.length), [TILLBAR_URL, 'Tillbar ($9)', 'tillbar'], ...NAV.slice(APP_KEYS.length)].map(([h, l, k], i) => `<a href="${h}" style="--i:${i}"${k === key ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('');
   const url = (code) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${path}`;
   const alt = enOnly ? '' : path ? `${LANGS.map((l) => `<link rel="alternate" hreflang="${l.html}" href="${url(l.lang)}">`).join('\n')}\n<link rel="alternate" hreflang="x-default" href="${url('en')}">` : '';
   const langMenu = `<details class="lang"><summary aria-label="${esc(t.nav.language)}">${ic('globe')}<span>${L.lang.toUpperCase()}</span></summary><div class="lang-menu">${LANGS.map((l) => `<a href="${l.lang === 'en' ? '' : `/${l.lang}`}${enOnly && l.lang !== 'en' ? '/' : path ?? '/'}" hreflang="${l.html}" lang="${l.html}" data-set-lang="${l.lang}"${l.lang === L.lang ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</div></details>`;
@@ -254,7 +256,7 @@ ${path ? `<meta property="og:url" content="${url(L.lang)}">` : ''}
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css?v=${CSSV}">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hollowbit Studio","alternateName":"Hollowbit","url":"https://hollowbit.dev/","logo":"https://hollowbit.dev/favicon.png","founder":{"@type":"Person","name":"Elvis Zygmanta"},"email":"hollowbitstudio@gmail.com","description":"Independent software studio making simple apps for Mac and Windows: free, open-source apps that run on your own computer, the paid Mac app Tillbar, and websites and custom software for businesses.","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"Tillbar","url":"https://hollowbit.dev/tillbar/","applicationCategory":"BusinessApplication","operatingSystem":"macOS"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites and custom software for businesses","url":"https://hollowbit.dev/services/"}}],"sameAs":["https://github.com/hollowbit-dev","https://discord.gg/ENSTjVpJj8","https://ko-fi.com/hollowbit","https://x.com/hollowbitstudio","https://www.youtube.com/@hollowbitstudio","https://www.tiktok.com/@hollowbitstudio","https://www.instagram.com/hollowbitstudio","https://www.reddit.com/user/hollowbitstudio","https://hollowbit.dev/fileshaper/","https://hollowbit.dev/captionshaper/","https://hollowbit.dev/diskshaper/","https://hollowbit.dev/writeshaper/","https://hollowbit.dev/startshaper/","https://hollowbit.dev/lightshaper/","https://hollowbit.dev/clipshaper/","https://hollowbit.dev/moveshaper/","https://hollowbit.dev/melodyshaper/","https://hollowbit.dev/dropexe/","https://fuseduo.com/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Hollowbit Studio","alternateName":"Hollowbit","url":"https://hollowbit.dev/","logo":"https://hollowbit.dev/favicon.png","founder":{"@type":"Person","name":"Elvis Zygmanta"},"email":"hollowbitstudio@gmail.com","description":"Independent software studio making simple apps for Mac and Windows: free, open-source apps that run on your own computer, the paid Mac app Tillbar, and websites and custom software for businesses.","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"SoftwareApplication","name":"Tillbar","url":"https://hollowbit.dev/tillbar/","applicationCategory":"BusinessApplication","operatingSystem":"macOS"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites and custom software for businesses","url":"https://hollowbit.dev/services/"}}],"sameAs":["https://github.com/hollowbit-dev","https://discord.gg/ENSTjVpJj8","https://ko-fi.com/hollowbit","https://x.com/hollowbitstudio","https://www.youtube.com/@hollowbitstudio","https://www.tiktok.com/@hollowbitstudio","https://www.instagram.com/hollowbitstudio","https://www.reddit.com/user/hollowbitstudio","${LABS_IG}","${LABS_YT}","https://hollowbit.dev/fileshaper/","https://hollowbit.dev/captionshaper/","https://hollowbit.dev/diskshaper/","https://hollowbit.dev/writeshaper/","https://hollowbit.dev/startshaper/","https://hollowbit.dev/lightshaper/","https://hollowbit.dev/clipshaper/","https://hollowbit.dev/moveshaper/","https://hollowbit.dev/melodyshaper/","https://hollowbit.dev/dropexe/","https://fuseduo.com/"]}</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}<script>(function(d,u){d.classList.add('js');d.dataset.os=/Windows/.test(u)?'win':/Macintosh/.test(u)?'mac':'other'})(document.documentElement,navigator.userAgent);window.HB=${JSON.stringify({ lang: L.lang, langs: CODES, copied: t.contact.copied, osNote: t.download.note, enOnly })}</script>
 </head>
 <body class="${cls}">
@@ -267,6 +269,7 @@ ${sprite}
     <nav class="nav-links" aria-label="${esc(t.nav.main)}">${nav}</nav>
     <div class="nav-end">
       ${langMenu}
+      <a class="btn btn-ghost btn-sm nav-give" href="${pre(L)}/donate/"${key === 'donate' ? ' aria-current="page"' : ''}>${esc(t.nav.donate)}</a>
       <a class="btn btn-primary btn-sm nav-dl" href="${pre(L)}/download/">${ic('down')}${esc(t.nav.download)}</a>
       <button class="nav-menu" type="button" aria-expanded="false" aria-controls="sheet" aria-label="${esc(t.nav.menu)}"><span></span><span></span></button>
     </div>
@@ -286,8 +289,8 @@ ${body}
         ${socials()}
       </div>
       <nav aria-label="${esc(t.footer.products)}"><h2>${esc(t.footer.products)}</h2><a href="${siteIn(CL, L.lang)}">Clipshaper</a><a href="${siteIn(FS, L.lang)}">Fileshaper</a><a href="${siteIn(CS, L.lang)}">Captionshaper</a><a href="${siteIn(DS, L.lang)}">Diskshaper</a><a href="${siteIn(WS, L.lang)}">Writeshaper</a><a href="${pre(L)}/startshaper/">Startshaper</a><a href="${pre(L)}/lightshaper/">Lightshaper</a><a href="${pre(L)}/moveshaper/">Moveshaper</a><a href="${pre(L)}/melodyshaper/">Melodyshaper</a><a href="${pre(L)}/dropexe/">DropExe</a><a href="${pre(L)}/pause-anything/">Pause Anything</a><a href="${pre(L)}/download/">${esc(t.nav.download)}</a></nav>
-      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/holloby/">Holloby</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
-      <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://mendrail.com/check">Mendrail</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a></nav>
+      <nav aria-label="${esc(t.footer.studio)}"><h2>${esc(t.footer.studio)}</h2><a href="${pre(L)}/about/">${esc(t.nav.about)}</a><a href="/holloby/">Holloby</a><a href="${pre(L)}/labs/">Hollowbit Labs</a><a href="/work/">${esc(t.footer.work || 'Case studies')}</a><a href="/services/">Services</a><a href="/press/">Press kit</a><a href="https://fuseduo.com/">Fuseduo</a><a href="https://hollowbit.dev/tillbar/">Tillbar ($9)</a><a href="${pre(L)}/contact/">${esc(t.nav.contact)}</a><a href="${pre(L)}/donate/">${esc(t.nav.donate)}</a><a href="${pre(L)}/privacy/">${esc(t.footer.privacy)}</a><a href="/sitemap/">Sitemap</a></nav>
+      <nav aria-label="${esc(t.footer.elsewhere)}"><h2>${esc(t.footer.elsewhere)}</h2><a href="https://github.com/hollowbit-dev">GitHub</a><a href="https://discord.gg/ENSTjVpJj8">Discord</a><a href="https://mendrail.com/check">Mendrail</a><a href="https://ko-fi.com/hollowbit">Ko-fi</a><a href="${LABS_IG}">Labs on Instagram</a><a href="${LABS_YT}">Labs on YouTube</a></nav>
     </div>
     <div class="foot-bottom"><span>© 2026 Hollowbit Studio · Elvis Zygmanta</span><span>${esc(t.footer.note)}</span></div>
   </div>
@@ -598,6 +601,7 @@ const home = (L) => page(L, {
 
 ${collection(L)}
 ${hyFeature(L.lang)}
+${labs(L.lang, socialIcon)}
 
 <section class="wrap sec demos-sec">
   <div class="sec-head">
@@ -635,6 +639,14 @@ ${ticker(L)}
   <a class="link-card fd-card reveal" style="--d:90ms" href="https://fuseduo.com/"><img src="/fuseduo/assets/img/icon-64.png" width="40" height="40" alt=""><span><b>Fuseduo <em>Also from Hollowbit</em></b><small>Our separate Mac app: drop one app onto another and Claude builds the automation. It has its own home at fuseduo.com.</small></span>${ic('out', 'go')}</a>
 </section>`,
 });
+
+// The robotics page: the link in the Labs bios, so it's made for phones first.
+const labsPage = (L) => { const t = LABS_PAGE[L.lang]; return page(L, {
+  path: '/labs/', key: 'labs', title: `Hollowbit Labs · ${t.h.replace(/[.。]$/, '')}`, desc: t.p,
+  og: { id: 'labs', kind: 'labs', h: t.h, sub: t.p, domain: 'hollowbit.dev/labs' },
+  body: `${labs(L.lang, socialIcon, true)}
+<section class="wrap-narrow lb-more"><a class="link-card" href="${pre(L)}/">${ic('logo', 'lc-icon')}<span><b>${esc(nApps(L.home.h1))}</b><small>${esc(L.home.sub)}</small></span>${ic('arrow', 'go')}</a></section>`,
+}); };
 
 // Apps with their own domain have no page here. Old addresses forward to the real site.
 const forward = (L, p) => { const to = siteIn(p, L.lang); return `<!doctype html><html lang="${L.html}"><head><meta charset="utf-8"><title>${p.name}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">${p.name}</a></body></html>`; };
@@ -1183,7 +1195,7 @@ const appLinks = (p) => {
   });
 };
 const sitemapPage = () => {
-  const studio = [['/', 'Home'], ['/holloby/', 'Holloby'], ['/download/', 'Download all apps'], ['/about/', 'About'], ['/work/', 'Case studies'], ['/services/', 'Services'], ['/press/', 'Press kit'], ['/contact/', 'Contact'], ['/donate/', 'Donate'], ['/privacy/', 'Privacy']];
+  const studio = [['/', 'Home'], ['/holloby/', 'Holloby'], ['/labs/', 'Hollowbit Labs'], ['/download/', 'Download all apps'], ['/about/', 'About'], ['/work/', 'Case studies'], ['/services/', 'Services'], ['/press/', 'Press kit'], ['/contact/', 'Contact'], ['/donate/', 'Donate'], ['/privacy/', 'Privacy']];
   const groups = [['Hollowbit Studio', studio], ...ORDER.map((k) => {
     const p = P[k];
     const links = SITE_APPS.includes(k) ? appLinks(p) : [[`/${k}/`, p.name]];
@@ -1208,6 +1220,7 @@ for (const L of LANGS) {
     [`${d}dropexe/index.html`]: productPage(L, DX, PA),
     [`${d}pause-anything/index.html`]: productPage(L, PA, DX),
     [`${d}download/index.html`]: download(L),
+    [`${d}labs/index.html`]: labsPage(L),
     [`${d}about/index.html`]: about(L),
     [`${d}contact/index.html`]: contact(L),
     [`${d}donate/index.html`]: donate(L),
@@ -1236,9 +1249,9 @@ for (const [f, raw] of Object.entries(out)) {
   writeFileSync(p, relink(raw, f));
 }
 writeFileSync(resolve(root, 'site/og.json'), JSON.stringify(OG, null, 1));
-writeFileSync(resolve(root, 'assets/style.css'), readFileSync(resolve(root, 'site/main.css'), 'utf8') + '\n' + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss));
+writeFileSync(resolve(root, 'assets/style.css'), readFileSync(resolve(root, 'site/main.css'), 'utf8') + '\n' + (readFileSync(resolve(root, 'site/demo.css'), 'utf8') + hyCss + lbCss));
 // Fileshaper and Captionshaper are left out: their own domains have their own sitemaps.
-const paths = ['/', '/startshaper/', '/lightshaper/', '/moveshaper/', '/melodyshaper/', '/dropexe/', '/pause-anything/', '/download/', '/about/', '/contact/', '/donate/', '/privacy/'];
+const paths = ['/', '/startshaper/', '/lightshaper/', '/moveshaper/', '/melodyshaper/', '/dropexe/', '/pause-anything/', '/labs/', '/download/', '/about/','/contact/', '/donate/', '/privacy/'];
 const workPaths = ['/holloby/', '/work/', '/services/', '/press/', '/sitemap/', ...WORK.map((w) => `/work/${w.slug}/`)];
 const u = (code, p) => `${ORIGIN}${code === 'en' ? '' : `/${code}`}${p}`;
 writeFileSync(resolve(root, 'sitemap-pages.xml'), `<?xml version="1.0" encoding="UTF-8"?>
@@ -1269,6 +1282,9 @@ ${ORDER.map((k) => `- [${P[k].name}](${P[k].site}): ${LANGS[0].products[k].blurb
 
 ## AI assistant
 - [Holloby](${ORIGIN}/holloby/): A web assistant that chats and shrinks videos in the browser after asking first. Uses an open model through OpenRouter, so it is not offline.
+
+## Robotics
+- [Hollowbit Labs](${ORIGIN}/labs/): Building Pebble, a small desk robot that talks back, in short videos. [Instagram](${LABS_IG}), [YouTube](${LABS_YT}).
 
 ## Studio
 - [All downloads](${ORIGIN}/download/)

@@ -34,7 +34,11 @@ const headline = (o) => {
   return h;
 };
 
+// Hollowbit Labs: the real photo of Pebble, with his eyes.
+const pebble = `data:image/webp;base64,${b64('assets/img/labs/pebble.webp')}`;
 function card(o) {
+  if (o.kind === 'labs') return `<div class="lab"><img src="${pebble}" alt=""><i style="left:690px"></i><i style="left:790px"></i></div>${top(o)}
+    <section class="stext labt"><h1 class="fit">${esc(o.h)}</h1><p class="sub fit-sub">${esc(o.sub)}</p></section>`;
   if (o.kind === 'product') {
     return `<div class="light" style="--c:${C[o.v]}"></div>${top(o)}
     <section class="ptext">
@@ -82,6 +86,9 @@ h1 { font-weight: 640; letter-spacing: -.045em; line-height: 1.02; text-wrap: ba
 h1 b { font-weight: inherit; color: ${C.fs}; }
 .sub { color: #a3a2ae; font-size: 26px; line-height: 1.38; letter-spacing: -.01em; text-wrap: pretty; }
 
+.lab { position: absolute; inset: 0; } .lab img { position: absolute; left: 0; top: -40px; width: 1200px; }
+.lab i { position: absolute; top: 326px; width: 71px; height: 105px; border-radius: 50%; background: #dfb9f6; transform: translateX(-50%); }
+.stext.labt { bottom: auto; top: 150px; max-height: 330px; width: 560px; justify-content: flex-start; } .labt h1 { font-size: 76px; } .stext.labt .sub { max-width: 490px; color: #d9d5e0; }
 /* studio pages: text bottom-left on the grid, icons on the right */
 .stext { position: absolute; left: 72px; bottom: 72px; width: 900px; max-height: 400px; display: flex; flex-direction: column; justify-content: safe flex-end; gap: 20px; overflow: hidden; }
 .stext.narrow { width: 600px; }

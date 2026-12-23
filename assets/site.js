@@ -56,6 +56,8 @@
     document.body.style.overflow = open ? 'hidden' : '';
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) menuBtn.click(); });
+  // A menu link to a section of this same page doesn't load anything, so close the menu to show it.
+  $$('.sheet a').forEach((l) => l.addEventListener('click', () => { if (l.hash && l.pathname === location.pathname && nav.classList.contains('open')) menuBtn.click(); }));
 
   /* headlines: words blur in (hero at once, others when scrolled to) */
   const wordsIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('go'); wordsIO.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
@@ -737,3 +739,38 @@
   q = [...q, (i.getAttribute('src').match(/(\w+)-icon/) || [])[1]].slice(-3);
   if (q.join() === 'fileshaper,diskshaper,clipshaper') { q = []; const s = document.createElement('script'); s.src = '/assets/dc.js?' + Date.now(); document.body.append(s); }
 }); })();
+
+/* Hollowbit Labs: Pebble's eyes follow the pointer, blink, and smile when he's tapped. Only runs while he's on screen. */
+(() => {
+  const scene = document.querySelector('[data-pebble]');
+  if (!scene) return;
+  const eyes = scene.querySelector('.lb-eyes'), face = scene.querySelector('.lb-face');
+  let happy = 0;
+  face.addEventListener('click', () => { eyes.classList.add('happy'); clearTimeout(happy); happy = setTimeout(() => eyes.classList.remove('happy'), 1400); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let on = false, raf = 0, x = 0, y = 0, tx = 0, ty = 0, blink = 0, glance = 0, seen = 0;
+  const step = () => {
+    x += (tx - x) * .14; y += (ty - y) * .14;
+    eyes.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0)`;
+    raf = on && Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(step) : 0;
+  };
+  const look = (a, b) => { tx = a; ty = b; if (!raf && on) raf = requestAnimationFrame(step); };
+  addEventListener('pointermove', (e) => {
+    if (!on || e.pointerType === 'touch') return;
+    const r = face.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (r.width * 1.4)) * 13;
+    seen = Date.now(); look(dx / d * k, dy / d * k);
+  }, { passive: true });
+  // On a phone he looks at wherever you touch.
+  addEventListener('pointerdown', (e) => {
+    if (!on || e.pointerType !== 'touch') return;
+    const r = face.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / r.width) * 13;
+    seen = Date.now(); look(dx / d * k, dy / d * k);
+  }, { passive: true });
+  const doBlink = () => { eyes.classList.add('blink'); setTimeout(() => eyes.classList.remove('blink'), 130); blink = setTimeout(doBlink, 2600 + Math.random() * 3200); };
+  const doGlance = () => { if (Date.now() - seen > 3000) look((Math.random() * 2 - 1) * 12, (Math.random() * 2 - 1) * 5); glance = setTimeout(doGlance, 1800 + Math.random() * 2200); };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === on) return;
+    on = e.isIntersecting; clearTimeout(blink); clearTimeout(glance);
+    if (on) { blink = setTimeout(doBlink, 1200); glance = setTimeout(doGlance, 1600); }
+  }).observe(face);
+})();
